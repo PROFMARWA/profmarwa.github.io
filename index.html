@@ -36,19 +36,19 @@ a{color:inherit;text-decoration:none}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--sky-d);outline-offset:3px;border-radius:8px}
 
-/* ---------- المكعب (ثابت) ---------- */
-.cube{--s:190px;--d:34px;position:relative;left:calc(var(--d) / -2);width:var(--s);height:var(--s);margin-top:var(--d)}
-.cube.sm{--s:120px;--d:22px}
-.cube .face{width:100%;height:100%;background:#fff;border:3px solid #fff;overflow:hidden}
-.cube .face img{width:100%;height:100%;object-fit:cover;display:block}
-.cube .top{position:absolute;left:0;top:calc(var(--d) * -1);width:100%;height:var(--d);background:#f6d5ec;transform:skewX(-45deg);transform-origin:bottom left}
-.cube .side{position:absolute;top:0;left:100%;width:var(--d);height:100%;background:#8b3f97;transform:skewY(-45deg);transform-origin:top left}
-.cube::after{content:"";position:absolute;left:6%;right:-12%;bottom:-18px;height:16px;background:rgba(0,0,0,.3);filter:blur(10px);border-radius:50%;z-index:-1}
+/* ---------- الشعار الدائري (ثابت) ---------- */
+.logo-c{width:var(--s,150px);height:var(--s,150px);border-radius:50%;border:5px solid #fff;overflow:hidden;background:#fff;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+.logo-c img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .logo-c{--s:130px;border-color:var(--sky);box-shadow:0 8px 22px rgba(123,63,160,.25)}
 
 /* ---------- الترحيب ---------- */
 #splash{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#3b1659,#6a2f95 60%,#c26bb5);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;transition:opacity .7s,visibility .7s;cursor:pointer}
 #splash.hide{opacity:0;visibility:hidden}
-#splash .cube{animation:pop .7s ease both}
+#splash .logo-c{--s:min(62vw,280px);animation:pop .7s ease both}
+.loader{width:min(70vw,300px);animation:fade .8s .5s both}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+.bar i{display:block;height:100%;width:1%;background:linear-gradient(90deg,#f6d5ec,#fff);border-radius:99px}
+.pct{margin-top:8px;font-weight:600;font-variant-numeric:tabular-nums;direction:ltr}
 #splash h1{font-size:clamp(1.4rem,6vw,2.3rem);font-weight:700;animation:fade .8s .3s both}
 #splash p{font-size:clamp(1rem,4vw,1.3rem);color:var(--sky);direction:ltr;animation:fade .8s .5s both}
 .skip{font-size:.8rem;opacity:.7}
@@ -58,7 +58,7 @@ a{color:inherit;text-decoration:none}
 /* ---------- الهيدر ---------- */
 header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--teal-d);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700}
-.brand img{width:38px;height:38px;border-radius:10px;object-fit:cover;border:2px solid #fff}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #fff}
 .brand small{display:block;font-weight:400;font-size:.7rem;color:var(--sky)}
 nav{display:flex;gap:6px}
 nav a{padding:8px 14px;border-radius:999px;font-size:.88rem;font-weight:500;transition:background .2s,transform .15s}
@@ -147,9 +147,10 @@ footer b{color:#fff}
 
 <!-- ===== واجهة الترحيب ===== -->
 <div id="splash" role="dialog" aria-label="ترحيب">
-  <div class="cube"><div class="face"><img src="logo.jpg" alt="شعار الأستاذة مروة خمالي"></div><i class="top"></i><i class="side"></i></div>
+  <div class="logo-c"><img src="logo.jpg" alt="شعار الأستاذة مروة خمالي"></div>
   <h1>مرحبًا بك في موقع الأستاذة مروة خمالي</h1>
   <p>Welcome to Prof. Marwa Khemali's website</p>
+  <div class="loader"><div class="bar"><i id="barFill"></i></div><div class="pct" id="pct">1%</div></div>
   <span class="skip">المس الشاشة للدخول</span>
 </div>
 
@@ -167,7 +168,7 @@ footer b{color:#fff}
 <div id="homeView" class="view">
 
   <section class="hero">
-    <div class="cube sm"><div class="face"><img src="logo.jpg" alt="شعار الأستاذة مروة خمالي"></div><i class="top"></i><i class="side"></i></div>
+    <div class="logo-c"><img src="logo.jpg" alt="شعار الأستاذة مروة خمالي"></div>
     <h1>الأستاذة مروة خمالي</h1>
     <p>علوم الطبيعة والحياة · معًا نحو التفوق</p>
     <a class="start" href="#levels">أبدأ دراستك <i class="fa-solid fa-arrow-left"></i></a>
@@ -240,12 +241,19 @@ var BEM_DATE = new Date('2027-06-01T08:00:00');
 
 /* ===== الترحيب (مرة واحدة في الجلسة) ===== */
 (function(){
-  var s = document.getElementById('splash'), seen = false;
+  var s = document.getElementById('splash'), seen = false, done = false;
   try { seen = sessionStorage.getItem('seen') === '1'; } catch(e){}
-  function close(){ s.classList.add('hide'); try{ sessionStorage.setItem('seen','1'); }catch(e){} }
+  function close(){ if(done) return; done = true; s.classList.add('hide'); try{ sessionStorage.setItem('seen','1'); }catch(e){} }
   if (seen) { s.style.display = 'none'; return; }
   s.addEventListener('click', close);
-  setTimeout(close, 3500);
+  var fill = document.getElementById('barFill'), pct = document.getElementById('pct'), t0 = performance.now(), DUR = 3200;
+  function step(now){
+    if (done) return;
+    var p = Math.min((now - t0) / DUR, 1), v = Math.max(1, Math.round(100 * (1 - Math.pow(1 - p, 2))));
+    fill.style.width = v + '%'; pct.textContent = v + '%';
+    if (p < 1) requestAnimationFrame(step); else setTimeout(close, 350);
+  }
+  requestAnimationFrame(step);
 })();
 
 /* ===== التنقل بين الواجهتين دون إعادة تحميل ===== */
