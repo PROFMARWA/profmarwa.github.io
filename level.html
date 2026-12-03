@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0GGCMZSSMV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-0GGCMZSSMV");</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f6b66">
+<title>المستوى | الأستاذة مروة خمالي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<header>
+  <a class="brand" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#bfe3ee" stroke-width="5"/><path d="M32 18c24 14 12 28 36 32M32 50c24 14 12 28 36 32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M68 18c-24 14-12 28-36 32M68 50c-24 14-12 28-36 32" fill="none" stroke="#c9ab8c" stroke-width="6" stroke-linecap="round"/></svg><div>الأستاذة مروة خمالي<small>علوم الطبيعة والحياة</small></div></a>
+  <nav><a href="index.html">الرئيسية</a><a href="about-site.html" >حول الموقع</a><a href="about-teacher.html" >حول الأستاذة</a></nav>
+</header>
+<main>
+  <section class="big">
+    <h1 id="lvTitle">المستوى</h1>
+    <p id="lvSub">اختر القسم الذي تريده</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-k="lessons" aria-selected="true"><i class="fa-solid fa-book"></i> الدروس والملخصات</button>
+      <button class="tab" role="tab" data-k="exercises" aria-selected="false"><i class="fa-solid fa-pen-to-square"></i> التمارين والحل</button>
+      <button class="tab" role="tab" data-k="texts" aria-selected="false"><i class="fa-solid fa-diagram-project"></i> النصوص العلمية والمخططات</button>
+    </div>
+    <input class="search" id="q" type="search" placeholder="ابحث عن درس...">
+    <div class="list" id="list" aria-live="polite"></div>
+  </section>
+  <a class="pill" href="index.html" style="align-self:flex-start"><i class="fa-solid fa-arrow-right"></i> تغيير المستوى</a>
+</main>
+<footer><p><b>الأستاذة مروة خمالي</b> · علوم الطبيعة والحياة</p><p>معًا نحو التفوق 🌿</p></footer>
+<script src="data.js"></script>
+<script>
+var NAMES={"3as":"طلبة السنة الثالثة ثانوي","2as":"طلبة السنة الثانية ثانوي","1as":"طلبة السنة الأولى ثانوي","4am":"طلبة السنة الرابعة متوسط"};
+var lv=new URLSearchParams(location.search).get("l"),key="lessons";
+var list=document.getElementById("list"),q=document.getElementById("q");
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function render(){
+  list.innerHTML="";
+  if(!NAMES[lv]){list.innerHTML="<div class=empty><i class=\"fa-solid fa-circle-question\"></i>مستوى غير معروف، ارجع إلى الرئيسية</div>";return}
+  var items=((DATA[lv]||{})[key]||[]).filter(function(x){return x.t.indexOf(q.value.trim())>-1});
+  if(!items.length){list.innerHTML="<div class=empty><i class=\"fa-regular fa-clock\"></i>قريبًا، سيُضاف المحتوى هنا</div>";return}
+  items.forEach(function(x){list.insertAdjacentHTML("beforeend","<a class=item href=\""+encodeURI(x.u)+"\" target=_blank rel=noopener><i class=\"fa-solid fa-file-lines\"></i><b>"+esc(x.t)+"</b></a>")});
+}
+document.getElementById("lvTitle").textContent=NAMES[lv]||"المستوى";
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+  document.querySelectorAll(".tab").forEach(function(o){o.setAttribute("aria-selected","false")});
+  t.setAttribute("aria-selected","true");key=t.dataset.k;render()})});
+q.addEventListener("input",render);render();
+</script>
+</body></html>
