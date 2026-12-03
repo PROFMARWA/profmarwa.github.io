@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="موقع الأستاذة مروة خمالي لمادة علوم الطبيعة والحياة: دروس وملخصات وتمارين محلولة ونصوص علمية ومخططات.">
 <link rel="icon" href="logo.jpg">
-<meta name="theme-color" content="#4a1f6e">
+<meta name="theme-color" content="#1f4470">
 <title>الأستاذة مروة خمالي | علوم الطبيعة والحياة</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,11 +27,11 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-:root{--teal:#7b3fa0;--teal-d:#4a1f6e;--sky:#f6d5ec;--sky-d:#d98cc4;--earth:#e9b3d9;--earth-d:#a0489b;--bg:#fdf6fb;--card:#fff;--ink:#2d1640;--muted:#7a5f8c}
-@media (prefers-color-scheme:dark){:root{--bg:#1d1028;--card:#2a1a3a;--ink:#f3e8fa;--muted:#c5a9d8;--sky:#4a2a5e;--earth:#5e3a6e;--earth-d:#f0c3e4;--teal:#c58be6;--teal-d:#2b1340}}
+:root{--teal:#4a74a8;--teal-d:#1f4470;--sky:#dee5f1;--sky-d:#b5c4e0;--earth:#7ca4ce;--earth-d:#3f6a9f;--bg:#eaeef6;--card:#fff;--ink:#16375d;--muted:#5a6f8e;--bg2:#f8f9fd}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1b2e;--card:#182740;--ink:#e6edf7;--muted:#a6b6cf;--sky:#243a5c;--earth:#33507d;--earth-d:#cfdcf0;--teal:#8fb2dc;--teal-d:#0c1829;--bg2:#152238}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Readex Pro',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;min-height:100vh}
+body{font-family:'Readex Pro',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,var(--bg2),var(--bg)) fixed;color:var(--ink);line-height:1.7;min-height:100vh}
 a{color:inherit;text-decoration:none}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--sky-d);outline-offset:3px;border-radius:8px}
@@ -39,15 +39,15 @@ a{color:inherit;text-decoration:none}
 /* ---------- الشعار الدائري (ثابت) ---------- */
 .logo-c{width:var(--s,150px);height:var(--s,150px);border-radius:50%;border:5px solid #fff;overflow:hidden;background:#fff;box-shadow:0 12px 34px rgba(0,0,0,.3)}
 .logo-c img{width:100%;height:100%;object-fit:cover;display:block}
-.hero .logo-c{--s:130px;border-color:var(--sky);box-shadow:0 8px 22px rgba(123,63,160,.25)}
+.hero .logo-c{--s:130px;border-color:var(--sky);box-shadow:0 8px 22px rgba(74,116,168,.25)}
 
 /* ---------- الترحيب ---------- */
-#splash{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#3b1659,#6a2f95 60%,#c26bb5);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;transition:opacity .7s,visibility .7s;cursor:pointer}
+#splash{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#12294a,#4a74a8 60%,#7ca4ce);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;transition:opacity .7s,visibility .7s;cursor:pointer}
 #splash.hide{opacity:0;visibility:hidden}
 #splash .logo-c{--s:min(62vw,280px);animation:pop .7s ease both}
 .loader{width:min(70vw,300px);animation:fade .8s .5s both}
 .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
-.bar i{display:block;height:100%;width:1%;background:linear-gradient(90deg,#f6d5ec,#fff);border-radius:99px}
+.bar i{display:block;height:100%;width:1%;background:linear-gradient(90deg,#dee5f1,#fff);border-radius:99px}
 .pct{margin-top:8px;font-weight:600;font-variant-numeric:tabular-nums;direction:ltr}
 #splash h1{font-size:clamp(1.4rem,6vw,2.3rem);font-weight:700;animation:fade .8s .3s both}
 #splash p{font-size:clamp(1rem,4vw,1.3rem);color:var(--sky);direction:ltr;animation:fade .8s .5s both}
@@ -67,7 +67,7 @@ nav a:active{transform:scale(.95)}
 
 main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
 .view{display:flex;flex-direction:column;gap:22px;animation:fade .45s ease both}
-.big{background:var(--card);border-radius:26px;padding:22px;box-shadow:0 8px 30px rgba(123,63,160,.10);border:1px solid rgba(217,140,196,.35)}
+.big{background:var(--card);border-radius:26px;padding:22px;box-shadow:0 8px 30px rgba(74,116,168,.10);border:1px solid rgba(181,196,224,.35)}
 .big>h2{font-size:1.2rem;color:var(--teal);margin-bottom:4px}
 .big>p.lead{color:var(--muted);font-size:.92rem;margin-bottom:16px}
 
@@ -75,9 +75,9 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:10px 0 6px}
 .hero h1{font-size:clamp(1.5rem,6vw,2.1rem);color:var(--teal);margin-top:14px}
 .hero p{color:var(--muted)}
-.start{display:inline-flex;align-items:center;gap:12px;margin-top:10px;padding:16px 40px;border-radius:999px;background:linear-gradient(135deg,#6a2f95,#c2559f);color:#fff;font-size:1.15rem;font-weight:700;box-shadow:0 10px 24px rgba(123,63,160,.35);transition:transform .2s,box-shadow .2s}
+.start{display:inline-flex;align-items:center;gap:12px;margin-top:10px;padding:16px 40px;border-radius:999px;background:linear-gradient(135deg,#4a74a8,#7ca4ce);color:#fff;font-size:1.15rem;font-weight:700;box-shadow:0 10px 24px rgba(74,116,168,.35);transition:transform .2s,box-shadow .2s}
 .start i{transition:transform .2s}
-.start:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(123,63,160,.45)}
+.start:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(74,116,168,.45)}
 .start:hover i{transform:translateX(-6px)}
 .start:active{transform:scale(.96)}
 
@@ -85,8 +85,8 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
 .feat{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:var(--bg);transition:transform .2s,background .2s}
 .feat:hover{transform:translateX(-4px);background:var(--sky)}
 .feat .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:1.2rem;background:var(--teal)}
-.feat:nth-child(2) .ic{background:#c2559f}
-.feat:nth-child(3) .ic{background:#9a6ad6}
+.feat:nth-child(2) .ic{background:#7ca4ce}
+.feat:nth-child(3) .ic{background:#6b93c6}
 .feat h3{font-size:.98rem}
 .feat p{font-size:.82rem;color:var(--muted)}
 
@@ -95,11 +95,47 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
 .soc i{font-size:1.6rem}
 .soc b{font-size:.82rem;font-weight:600}
 .soc small{font-size:.72rem;opacity:.9}
-.soc.ig{background:linear-gradient(135deg,#6a2f95,#a65fc4)}
-.soc.tg{background:linear-gradient(135deg,#c2559f,#e98fc9)}
-.soc.fb{background:linear-gradient(135deg,#7a49c2,#b07de0)}
+.soc.ig{background:linear-gradient(135deg,#4a74a8,#5f8dc0)}
+.soc.tg{background:linear-gradient(135deg,#7ca4ce,#95b2d6)}
+.soc.fb{background:linear-gradient(135deg,#5a86bd,#8fb2dc)}
 .soc:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(0,0,0,.18)}
 .soc:active{transform:scale(.96)}
+
+/* ---------- نافذة التعريف ---------- */
+.tag{display:inline-block;padding:12px 22px;border:0;border-radius:999px;background:linear-gradient(135deg,#4a74a8,#7ca4ce);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(74,116,168,.3);transition:transform .15s,box-shadow .2s}
+.tag:hover{box-shadow:0 10px 22px rgba(74,116,168,.4)}
+.tag:active{transform:scale(.95)}
+#about{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(22,55,93,.55);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#about.open{opacity:1;visibility:visible}
+.sheet{width:100%;max-width:560px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;border-radius:30px;background:linear-gradient(160deg,#fff 35%,#dee5f1);box-shadow:0 20px 60px rgba(0,0,0,.35);transform:translateY(24px) scale(.97);transition:transform .3s}
+#about.open .sheet{transform:none}
+@media (prefers-color-scheme:dark){.sheet{background:linear-gradient(160deg,#182740,#213554)}}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--sky);color:var(--teal-d);font-size:1.15rem;cursor:pointer;transition:transform .15s}
+@media (prefers-color-scheme:dark){.x{color:#fff}}
+.x:active{transform:scale(.9)}
+.sheet-body{overflow-y:auto;padding:4px 22px 26px;display:flex;flex-direction:column;gap:14px}
+.sheet h2{font-size:1.7rem;color:var(--teal);line-height:1.4}
+.sheet h3{font-size:1.05rem;color:var(--teal);margin-top:6px}
+.sheet p{color:var(--muted);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 16px;border-radius:999px;background:var(--sky);font-weight:600;font-size:.88rem}
+.sub{padding:14px 16px;border-radius:18px;background:rgba(222,229,241,.6)}
+@media (prefers-color-scheme:dark){.sub{background:rgba(255,255,255,.07)}}
+.sub b{display:block;color:var(--ink);margin-bottom:2px}
+.checks{list-style:none;display:flex;flex-direction:column;gap:10px}
+.checks li{display:flex;align-items:flex-start;gap:12px;font-size:.93rem}
+.checks li::before{content:"\2713";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#5f8dc0,#95b2d6);color:#fff;font-weight:700}
+.quote{padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(74,116,168,.14),rgba(124,164,206,.2));color:var(--teal);font-weight:600}
+.sheet{position:relative}
+.sheet::before,.sheet::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.sheet::before{top:-60px;left:-50px;width:190px;height:190px;background:radial-gradient(circle,rgba(149,178,214,.35),transparent 70%)}
+.sheet::after{bottom:-70px;right:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(95,141,192,.22),transparent 70%)}
+.sheet-top,.sheet-body{position:relative;z-index:1}
+.sheet-top{background:linear-gradient(#fff 70%,rgba(255,255,255,0))}
+@media (prefers-color-scheme:dark){.sheet-top{background:linear-gradient(#182740 70%,rgba(24,39,64,0))}}
+.sub{border:1px solid rgba(181,196,224,.35)}
+.sheet .start{align-self:center;margin-top:6px;padding:14px 34px;font-size:1rem}
 
 /* ---------- واجهة المستويات ---------- */
 .back{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--card);color:var(--teal);font-weight:600;font-size:.9rem;border:1px solid var(--sky-d);transition:transform .15s,background .2s}
@@ -107,21 +143,21 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
 .back:active{transform:scale(.95)}
 .levels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .level{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 16px;border-radius:20px;background:var(--sky);min-height:130px;transition:transform .2s,box-shadow .2s}
-.level:nth-child(2){background:#f3e3fa}
-.level:nth-child(3){background:#fde0f1}
-.level:nth-child(4){background:#ecdcf7}
-@media (prefers-color-scheme:dark){.level,.level:nth-child(n){background:#3a2250}}
+.level:nth-child(2){background:#e9eef6}
+.level:nth-child(3){background:#e7ecf5}
+.level:nth-child(4){background:#e3e9f4}
+@media (prefers-color-scheme:dark){.level,.level:nth-child(n){background:#213554}}
 .level i{font-size:1.5rem;color:var(--teal)}
 .level h3{font-size:1.02rem;line-height:1.4}
 .level span{font-size:.78rem;color:var(--muted)}
 .level::after{content:"\f060";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;left:14px;bottom:14px;color:var(--teal);transition:transform .2s}
-.level:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(123,63,160,.18)}
+.level:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(74,116,168,.18)}
 .level:hover::after{transform:translateX(-5px)}
 .level:active{transform:scale(.97)}
 
 .counts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.count{flex:1 1 200px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--earth);color:#4a1f6e;border:0;font:inherit;cursor:pointer;text-align:right;transition:transform .15s,filter .2s}
-@media (prefers-color-scheme:dark){.count{color:#fbe9f6}}
+.count{flex:1 1 200px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--earth);color:#1f4470;border:0;font:inherit;cursor:pointer;text-align:right;transition:transform .15s,filter .2s}
+@media (prefers-color-scheme:dark){.count{color:#f0f3f9}}
 .count:hover{filter:brightness(1.05)}
 .count:active{transform:scale(.97)}
 .count i{font-size:1.1rem}
@@ -157,7 +193,7 @@ footer b{color:#fff}
 <header>
   <a class="brand" href="index.html"><img src="logo.jpg" alt=""><div>الأستاذة مروة خمالي<small>علوم الطبيعة والحياة</small></div></a>
   <nav>
-    <a href="about-site.html">حول الموقع</a>
+    <a href="about-site.html" id="navAbout">حول الموقع</a>
     <a href="about-teacher.html">حول الأستاذة</a>
   </nav>
 </header>
@@ -174,14 +210,10 @@ footer b{color:#fff}
     <a class="start" href="#levels">أبدأ دراستك <i class="fa-solid fa-arrow-left"></i></a>
   </section>
 
-  <section class="big">
+  <section class="big about-card">
     <h2>تعرّف على موقعنا</h2>
     <p class="lead">موقع تعليمي مجاني يجمع كل ما تحتاجه لمراجعة علوم الطبيعة والحياة في مكان واحد.</p>
-    <div class="feats">
-      <a class="feat" href="#levels"><div class="ic"><i class="fa-solid fa-book"></i></div><div><h3>الدروس والملخصات</h3><p>شرح مبسط وملخصات PDF</p></div></a>
-      <a class="feat" href="#levels"><div class="ic"><i class="fa-solid fa-pen-to-square"></i></div><div><h3>التمارين والحل</h3><p>تمارين متنوعة مع التصحيح</p></div></a>
-      <a class="feat" href="#levels"><div class="ic"><i class="fa-solid fa-diagram-project"></i></div><div><h3>النصوص العلمية والمخططات</h3><p>نصوص علمية ومخططات توضيحية</p></div></a>
-    </div>
+    <button type="button" class="tag" id="openAbout" aria-haspopup="dialog">✨ تعرّف على الموقع</button>
   </section>
 
   <section class="big">
@@ -229,6 +261,42 @@ footer b{color:#fff}
 
 </main>
 
+<div id="about" role="dialog" aria-modal="true" aria-label="تعرّف على الموقع" aria-hidden="true">
+  <div class="sheet">
+    <div class="sheet-top">
+      <span class="tag">✨ تعرّف على الموقع</span>
+      <button type="button" class="x" id="closeAbout" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="sheet-body">
+      <h2>موقع الأستاذة مروة خمالي</h2>
+      <p>منصة تعليمية تجمع دروس علوم الطبيعة والحياة في مكان واحد، بتصميم بسيط وواضح يساعدك على المراجعة بتركيز وبدون تشتت.</p>
+
+      <h3>🎓 المستويات التي نغطيها</h3>
+      <div class="chips"><span class="chip">الثالثة ثانوي</span><span class="chip">الثانية ثانوي</span><span class="chip">الأولى ثانوي</span><span class="chip">الرابعة متوسط</span></div>
+
+      <h3>📚 ماذا يوجد في الموقع</h3>
+      <div class="sub"><b>الدروس والملخصات</b><p>شرح مبسط وملخصات جاهزة للمراجعة.</p></div>
+      <div class="sub"><b>التمارين والحل</b><p>تمارين متنوعة مع التصحيح لتتدرب وتتأكد من فهمك.</p></div>
+      <div class="sub"><b>النصوص العلمية والمخططات</b><p>نصوص علمية ومخططات توضيحية تسهّل الفهم والحفظ.</p></div>
+
+      <h3>⚡ ماذا يقدم لك الموقع؟</h3>
+      <ul class="checks">
+        <li>دروس وتمارين مرتبة حسب مستواك</li>
+        <li>ملخصات وتمارين مع التصحيح</li>
+        <li>نصوص علمية ومخططات توضيحية</li>
+        <li>وضع ليلي مريح للعين أثناء المراجعة</li>
+        <li>يعمل بسلاسة على الهاتف والكمبيوتر</li>
+      </ul>
+
+      <h3>💡 ماذا يفيدك؟</h3>
+      <p>يوفّر عليك وقت البحث بين مصادر متفرقة، وينظّم مراجعتك درسًا بعد درس، فتصل إلى يوم الامتحان وأنت واثق مما راجعت.</p>
+
+      <div class="quote">معًا نحو التفوق بإذن الله 🌿</div>
+      <a class="start" href="#levels" id="goStart">ابدأ التعلم الآن <i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+  </div>
+</div>
+
 <footer>
   <p><b>الأستاذة مروة خمالي</b> · علوم الطبيعة والحياة</p>
   <p>معًا نحو التفوق 🌿</p>
@@ -265,6 +333,16 @@ function route(){
 }
 window.addEventListener('hashchange', route);
 route();
+
+/* ===== نافذة التعريف ===== */
+var about = document.getElementById('about');
+function setAbout(o){ about.classList.toggle('open', o); about.setAttribute('aria-hidden', !o); document.body.style.overflow = o ? 'hidden' : ''; }
+document.getElementById('openAbout').addEventListener('click', function(){ setAbout(true); });
+document.getElementById('navAbout').addEventListener('click', function(e){ e.preventDefault(); setAbout(true); });
+document.getElementById('closeAbout').addEventListener('click', function(){ setAbout(false); });
+document.getElementById('goStart').addEventListener('click', function(){ setAbout(false); });
+about.addEventListener('click', function(e){ if (e.target === about) setAbout(false); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setAbout(false); });
 
 /* ===== العدّادات ===== */
 function pad(n){ return String(n).padStart(2,'0'); }
