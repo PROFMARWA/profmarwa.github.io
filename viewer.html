@@ -74,7 +74,7 @@ function msg(m){vs.innerHTML="<div class=vmsg><i class=\"fa-solid fa-circle-excl
 function setW(){var w=Math.round(zoom*100);pages.forEach(function(p){p.el.style.width=w+"%"});vs.style.alignItems=zoom>1?"flex-start":"stretch"}
 function load(){
   if(!F){msg("لم يتم تحديد ملف");return}
-  if(!window.pdfjsLib){msg("تعذر تحميل عارض الملفات، استعملي زر تحميل الملف");return}
+  if(!window.pdfjsLib){msg("تعذر تحميل عارض الملفات، استعمل زر تحميل الملف");return}
   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   pdfjsLib.getDocument({url:url,disableFontFace:true,cMapUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/",cMapPacked:true,standardFontDataUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/"}).promise.then(function(doc){
     vs.innerHTML="";document.getElementById("vtot").textContent=doc.numPages;document.getElementById("vc").hidden=false;
@@ -87,7 +87,7 @@ function load(){
         vs.appendChild(d);pages.push({el:d});obs.observe(d);seen.observe(d);
       }
     });
-  }).catch(function(){msg("تعذر عرض الملف هنا. اضغطي تحميل الملف لفتحه.")});
+  }).catch(function(){msg("تعذر عرض الملف هنا. اضغط تحميل الملف لفتحه.")});
 }
 function draw(doc,el){
   doc.getPage(el._n).then(function(pg){
