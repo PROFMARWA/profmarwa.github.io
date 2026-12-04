@@ -20,15 +20,14 @@
 <main>
   <section class="big">
     <h1 id="lvTitle">المستوى</h1>
-    <p id="lvSub">اختر القسم الذي تريده</p>
+    <p id="lvSub">اسحبي للأعلى لتظهر بطاقة القسم التالي</p>
     <form class="searchbar" role="search" onsubmit="return false"><button type="button" class="sbtn" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button><input type="search" id="q" placeholder="ابحث عن درس..." autocomplete="off"></form>
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-k="lessons" aria-selected="true"><i class="fa-solid fa-book"></i> الدروس والملخصات</button>
-      <button class="tab" role="tab" data-k="exercises" aria-selected="false"><i class="fa-solid fa-pen-to-square"></i> التمارين</button>
-      <button class="tab" role="tab" data-k="texts" aria-selected="false"><i class="fa-solid fa-diagram-project"></i> المخططات</button>
-    </div>
-    <div class="list" id="list" aria-live="polite"></div>
   </section>
+    <div class="stack" id="stack">
+      <section class="scard" data-k="lessons"><div class="scard-h"><span class="ic"><i class="fa-solid fa-book-open"></i></span><h2>الدروس والملخصات</h2></div><div class="list" id="list-lessons"></div></section>
+      <section class="scard" data-k="exercises"><div class="scard-h"><span class="ic"><i class="fa-solid fa-pen-to-square"></i></span><h2>التمارين</h2></div><div class="list" id="list-exercises"></div></section>
+      <section class="scard" data-k="texts"><div class="scard-h"><span class="ic"><i class="fa-solid fa-sitemap"></i></span><h2>المخططات</h2></div><div class="list" id="list-texts"></div></section>
+    </div>
   <div class="btns foot-btns">
     <a class="btn solid" href="index.html#levels"><i class="fa-solid fa-layer-group"></i>تغيير المستوى</a>
     <a class="btn solid" href="index.html"><i class="fa-solid fa-house"></i>الرئيسية</a>
@@ -38,20 +37,20 @@
 <script src="data.js"></script>
 <script>
 var NAMES={"3as":"طلبة السنة الثالثة ثانوي","2as":"طلبة السنة الثانية ثانوي","1as":"طلبة السنة الأولى ثانوي","4am":"طلبة السنة الرابعة متوسط"};
-var lv=new URLSearchParams(location.search).get("l"),key="lessons";
-var list=document.getElementById("list"),q=document.getElementById("q");
+var lv=new URLSearchParams(location.search).get("l");
+var q=document.getElementById("q");
 function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
 function render(){
-  list.innerHTML="";
-  if(!NAMES[lv]){list.innerHTML="<div class=empty><i class=\"fa-solid fa-circle-question\"></i>مستوى غير معروف، ارجع إلى الرئيسية</div>";return}
-  var items=((DATA[lv]||{})[key]||[]).filter(function(x){return x.t.indexOf(q.value.trim())>-1});
-  if(!items.length){list.innerHTML="<div class=empty><i class=\"fa-regular fa-clock\"></i>قريبًا، سيُضاف المحتوى هنا</div>";return}
-  items.forEach(function(x){list.insertAdjacentHTML("beforeend","<a class=item href=\""+encodeURI(x.u)+"\" target=_blank rel=noopener><i class=\"fa-solid fa-file-lines\"></i><b>"+esc(x.t)+"</b></a>")});
+  var v=q.value.trim();
+  ["lessons","exercises","texts"].forEach(function(k){
+    var list=document.getElementById("list-"+k);list.innerHTML="";
+    if(!NAMES[lv]){list.innerHTML="<div class=empty><i class=\"fa-solid fa-circle-question\"></i>مستوى غير معروف، ارجع إلى الرئيسية</div>";return}
+    var items=((DATA[lv]||{})[k]||[]).filter(function(x){return x.t.indexOf(v)>-1});
+    if(!items.length){list.innerHTML="<div class=empty><i class=\"fa-regular fa-clock\"></i>"+(v?"لا توجد نتائج":"قريبًا، سيُضاف المحتوى هنا")+"</div>";return}
+    items.forEach(function(x){list.insertAdjacentHTML("beforeend","<a class=item href=\""+encodeURI(x.u)+"\" target=_blank rel=noopener><i class=\"fa-solid fa-file-lines\"></i><b>"+esc(x.t)+"</b></a>")});
+  });
 }
 document.getElementById("lvTitle").textContent=NAMES[lv]||"المستوى";
-document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
-  document.querySelectorAll(".tab").forEach(function(o){o.setAttribute("aria-selected","false")});
-  t.setAttribute("aria-selected","true");key=t.dataset.k;render()})});
 q.addEventListener("input",render);render();
 </script>
 </body></html>
