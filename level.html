@@ -98,18 +98,31 @@ function fallback(){
       fetch(encodeURIComponent(c[j]),{method:"HEAD",cache:"no-cache"}).then(function(r){if(r.ok){b.setAttribute("data-url",c[j]);b.removeAttribute("data-soon")}else next(j+1)}).catch(function(){next(j+1)})})(0);
   });
 }
+var TERMS=(lv==="2as"||lv==="1as"),TN=["الفصل الأول","الفصل الثاني","الفصل الثالث"],TG=0;
+function itemHTML(x,k,idx,num){
+  var inner="<span class=n>"+num+"</span><b>"+esc(x.t)+"</b>";
+  return x.u?"<a class=item href=\""+encodeURI(x.u)+"\" target=_blank rel=noopener>"+inner+"</a>":"<button type=button class=item data-soon=1 data-k=\""+k+"\" data-i=\""+idx+"\">"+inner+"</button>";
+}
+function empty(v){return "<div class=empty><i class=\"fa-regular fa-clock\"></i>"+(v?"لا توجد نتائج":"قريبًا، سيُضاف المحتوى هنا")+"</div>"}
 function render(){
   var v=q.value.trim();
   KEYS.forEach(function(k){
     var list=document.getElementById("list-"+k);list.innerHTML="";list.style.height="";
     if(!NAMES[lv]){list.innerHTML="<div class=empty><i class=\"fa-solid fa-circle-question\"></i>مستوى غير معروف، ارجع إلى الرئيسية</div>";return}
-    var items=((DATA[lv]||{})[k]||[]).filter(function(x){return x.t.indexOf(v)>-1});
-    if(!items.length){list.innerHTML="<div class=empty><i class=\"fa-regular fa-clock\"></i>"+(v?"لا توجد نتائج":"قريبًا، سيُضاف المحتوى هنا")+"</div>";return}
+    var all=((DATA[lv]||{})[k]||[]);
+    if(TERMS){
+      var h="<div class=terms>";
+      for(var t=1;t<=3;t++){
+        var body="",n=0;
+        all.forEach(function(x,idx){if((x.term||1)===t&&x.t.indexOf(v)>-1){n++;body+=itemHTML(x,k,idx,n)}});
+        h+="<div class=tcard data-t=\""+t+"\"><div class=th><span class=tn>"+t+"</span>"+TN[t-1]+"</div><div class=tl>"+(n?"<div class=tl-in>"+body+"</div>":empty(v))+"</div></div>";
+      }
+      list.innerHTML=h+"</div>";return;
+    }
+    var items=all.map(function(x,idx){return{x:x,idx:idx}}).filter(function(o){return o.x.t.indexOf(v)>-1});
+    if(!items.length){list.innerHTML=empty(v);return}
     var html="<div class=rail>";
-    items.forEach(function(x,i){
-      var inner="<span class=n>"+(i+1)+"</span><b>"+esc(x.t)+"</b>";
-      html+=x.u?"<a class=item href=\""+encodeURI(x.u)+"\" target=_blank rel=noopener>"+inner+"</a>":"<button type=button class=item data-soon=1 data-k=\""+k+"\" data-i=\""+i+"\">"+inner+"</button>";
-    });
+    items.forEach(function(o,i){html+=itemHTML(o.x,k,o.idx,i+1)});
     list.innerHTML=html+"</div>";
   });
   layout();
@@ -121,21 +134,34 @@ function layout(){
     var list=document.getElementById("list-"+k),sp=document.getElementById("sp-"+k),rail=list.firstElementChild;
     if(rail)rail.style.transform="";
     list.style.height="";sp.style.height="";
-    if(!rail||!rail.classList.contains("rail"))return;
+    if(!rail)return;
+    if(rail.classList.contains("terms")){
+      var cs=rail.querySelectorAll(".tcard"),R=2*STEP+60;
+      sp.style.height=(R+90)+"px";
+      ST[k]={terms:cs,box:rail,R:R,card:list.parentNode,sp:sp};return;
+    }
+    if(!rail.classList.contains("rail"))return;
     var it=rail.querySelectorAll(".item"),n=it.length;
     if(v||n<=VIS)return;
     var tops=[],hs=[];for(var i=0;i<n;i++){tops.push(it[i].offsetTop);hs.push(it[i].offsetHeight)}
     var H=0;for(var m=0;m<=n-VIS;m++){H=Math.max(H,tops[m+VIS-1]+hs[m+VIS-1]-tops[m])}
-    var R=(n-VIS)*STEP;
-    list.style.height=H+"px";sp.style.height=(R+90)+"px";
-    ST[k]={rail:rail,tops:tops,n:n,R:R,card:list.parentNode,sp:sp};
+    var R2=(n-VIS)*STEP;
+    list.style.height=H+"px";sp.style.height=(R2+90)+"px";
+    ST[k]={rail:rail,tops:tops,n:n,R:R2,card:list.parentNode,sp:sp};
   });
   update();
 }
+function cl(x){return Math.max(0,Math.min(1,x))}
 function update(){
   Object.keys(ST).forEach(function(k){
-    var s=ST[k],p=(s.card.getBoundingClientRect().bottom-s.sp.getBoundingClientRect().top)/s.R;
-    p=Math.max(0,Math.min(1,p));
+    var s=ST[k],p=cl((s.card.getBoundingClientRect().bottom-s.sp.getBoundingClientRect().top)/s.R);
+    if(s.terms){
+      var H=s.box.clientHeight+12,t2=cl(p*2),t3=cl(p*2-1);
+      s.terms[0].style.transform="translateY("+(-12*t2)+"px) scale("+(1-0.04*t2)+")";
+      s.terms[1].style.transform="translateY("+((1-t2)*H-12*t3)+"px) scale("+(1-0.04*t3)+")";
+      s.terms[2].style.transform="translateY("+((1-t3)*H)+"px)";
+      return;
+    }
     var x=p*(s.n-VIS),m=Math.floor(x),f=x-m,m2=Math.min(m+1,s.n-VIS);
     s.rail.style.transform="translateY(-"+(s.tops[m]+(s.tops[m2]-s.tops[m])*f)+"px)";
   });
@@ -146,6 +172,7 @@ window.addEventListener("resize",layout);window.addEventListener("load",layout);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 document.addEventListener("click",function(e){var u=e.target.closest("[data-url]");if(u){var it=u.closest(".item");location.href="viewer.html?f="+encodeURIComponent(u.getAttribute("data-url"))+"&l="+encodeURIComponent(lv)+"&k="+it.getAttribute("data-k")+"&i="+it.getAttribute("data-i");return}var b=e.target.closest("[data-soon]");if(b)toast("سيُضاف هذا الملف قريبًا")});
 document.getElementById("lvTitle").textContent=NAMES[lv]||"المستوى";
+if(TERMS)document.getElementById("lvSub").textContent="اسحب للأعلى لتظهر الفصل الثاني ثم الثالث";
 q.addEventListener("input",render);render();loadFiles();
 </script>
 </body></html>
