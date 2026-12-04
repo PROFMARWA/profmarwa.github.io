@@ -76,7 +76,7 @@ function load(){
   if(!F){msg("لم يتم تحديد ملف");return}
   if(!window.pdfjsLib){msg("تعذر تحميل عارض الملفات، استعملي زر تحميل الملف");return}
   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-  pdfjsLib.getDocument(url).promise.then(function(doc){
+  pdfjsLib.getDocument({url:url,disableFontFace:true,cMapUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/",cMapPacked:true,standardFontDataUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/"}).promise.then(function(doc){
     vs.innerHTML="";document.getElementById("vtot").textContent=doc.numPages;document.getElementById("vc").hidden=false;
     var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!e.target._done){e.target._done=1;draw(doc,e.target)}})},{root:vs,rootMargin:"600px 0px"});
     var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>0.3)document.getElementById("vcur").textContent=e.target._n})},{root:vs,threshold:[0.3,0.6]});
