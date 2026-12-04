@@ -145,3 +145,17 @@ header a{color:inherit}
 .theme-btn .lbl-day{display:none}
 :root[data-theme=dark] .theme-btn .lbl-night{display:none}
 :root[data-theme=dark] .theme-btn .lbl-day{display:inline}
+
+/* بطاقات الفصول */
+.terms{position:relative;height:min(56vh,430px);overflow:hidden;border-radius:24px}
+.tcard{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:24px;border:2px solid var(--sky-d);background:var(--card);box-shadow:0 -6px 18px rgba(46,74,42,.16);will-change:transform;transform-origin:center top}
+.tcard[data-t="1"]{background:var(--card)}
+.tcard[data-t="2"]{background:var(--sky)}
+.tcard[data-t="3"]{background:#e4e6d0}
+:root[data-theme=dark] .tcard[data-t="2"]{background:#263a28}
+:root[data-theme=dark] .tcard[data-t="3"]{background:#2f4631}
+.th{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.05rem;color:var(--ink)}
+.tn{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:var(--teal);color:#fff;font-size:.95rem}
+.tl{flex:1;min-height:0;overflow-y:auto}
+.tl-in{display:flex;flex-direction:column;gap:10px}
+.tcard .empty{padding:24px 8px}
