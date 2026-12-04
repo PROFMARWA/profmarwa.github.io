@@ -20,7 +20,7 @@
 <main>
   <section class="big">
     <h1 id="lvTitle">المستوى</h1>
-    <p id="lvSub">اسحبي للأعلى لتظهر بطاقة القسم التالي</p>
+    <p id="lvSub">اسحبي للأعلى لتظهر بقية الدروس وبطاقة القسم التالي</p>
     <form class="searchbar" role="search" onsubmit="return false"><button type="button" class="sbtn" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button><input type="search" id="q" placeholder="ابحث عن درس..." autocomplete="off"></form>
   </section>
     <div class="stack" id="stack">
@@ -34,22 +34,34 @@
   </div>
 </main>
 <footer><p><b>الأستاذة مروة خمالي</b> · علوم الطبيعة والحياة</p><p>معًا نحو التفوق 🌿</p></footer>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
 <script>
 var NAMES={"3as":"طلبة السنة الثالثة ثانوي","2as":"طلبة السنة الثانية ثانوي","1as":"طلبة السنة الأولى ثانوي","4am":"طلبة السنة الرابعة متوسط"};
-var lv=new URLSearchParams(location.search).get("l");
+var lv=new URLSearchParams(location.search).get("l"),FIRST=5,io=null;
 var q=document.getElementById("q");
 function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+var toastT;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},1800)}
+function reveal(list){var late=list.querySelectorAll(".late:not(.show)");late.forEach(function(e,i){e.style.animationDelay=(i*0.18)+"s";e.classList.add("show")})}
 function render(){
   var v=q.value.trim();
+  if(io)io.disconnect();
+  io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){reveal(en.target.parentNode);io.unobserve(en.target)}})},{rootMargin:"0px 0px -45% 0px"}):null;
   ["lessons","exercises","texts"].forEach(function(k){
     var list=document.getElementById("list-"+k);list.innerHTML="";
     if(!NAMES[lv]){list.innerHTML="<div class=empty><i class=\"fa-solid fa-circle-question\"></i>مستوى غير معروف، ارجع إلى الرئيسية</div>";return}
     var items=((DATA[lv]||{})[k]||[]).filter(function(x){return x.t.indexOf(v)>-1});
     if(!items.length){list.innerHTML="<div class=empty><i class=\"fa-regular fa-clock\"></i>"+(v?"لا توجد نتائج":"قريبًا، سيُضاف المحتوى هنا")+"</div>";return}
-    items.forEach(function(x){list.insertAdjacentHTML("beforeend","<a class=item href=\""+encodeURI(x.u)+"\" target=_blank rel=noopener><i class=\"fa-solid fa-file-lines\"></i><b>"+esc(x.t)+"</b></a>")});
+    items.forEach(function(x,i){
+      var late=!v&&i>=FIRST,cls="item"+(late?" late":"");
+      var inner="<span class=n>"+(i+1)+"</span><b>"+esc(x.t)+"</b>";
+      list.insertAdjacentHTML("beforeend",x.u?"<a class=\""+cls+"\" href=\""+encodeURI(x.u)+"\" target=_blank rel=noopener>"+inner+"</a>":"<button type=button class=\""+cls+"\" data-soon=1>"+inner+"</button>");
+    });
+    var all=list.querySelectorAll(".item");
+    if(!v&&all.length>FIRST){ if(io)io.observe(all[FIRST-1]); else reveal(list); }
   });
 }
+document.addEventListener("click",function(e){var b=e.target.closest("[data-soon]");if(b)toast("سيُضاف هذا الملف قريبًا")});
 document.getElementById("lvTitle").textContent=NAMES[lv]||"المستوى";
 q.addEventListener("input",render);render();
 </script>
