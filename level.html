@@ -21,7 +21,7 @@
   <section class="big">
     <h1 id="lvTitle">المستوى</h1>
     <p id="lvSub">اسحب للأعلى لتظهر بقية الدروس ثم القسم التالي</p>
-    <form class="searchbar" role="search" onsubmit="return false"><button type="button" class="sbtn" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button><input type="search" id="q" placeholder="ابحث عن درس..." autocomplete="off"></form>
+    <div class="srow"><form class="searchbar" role="search" onsubmit="return false"><button type="button" class="sbtn" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button><input type="search" id="q" placeholder="ابحث عن درس" autocomplete="off"></form><button type="button" class="prog-btn" id="progBtn" hidden><i class="fa-solid fa-clipboard-list"></i><span>البرنامج</span></button></div>
   </section>
     <div class="stack" id="stack">
       <section class="scard" data-k="lessons"><div class="scard-h"><span class="ic"><i class="fa-solid fa-book-open"></i></span><h2>الدروس والملخصات</h2></div><div class="list" id="list-lessons"></div></section>
@@ -37,6 +37,16 @@
   </div>
 </main>
 <footer><p><b>الأستاذة مروة خمالي</b> · علوم الطبيعة والحياة</p><p>معًا نحو التفوق 🌿</p></footer>
+<div id="prog" class="pmodal" hidden role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div class="psheet" id="psheet">
+    <div class="phead"><h2 id="ptitle">البرنامج</h2><button type="button" id="pclose" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
+    <p class="phint">اسحب للأعلى لتظهر شعبة الرياضيات</p>
+    <div class="prun" id="prun"><div class="pwin" id="pwin">
+      <section class="pcard" data-b="sci"><div class="ph"><span class="ic"><i class="fa-solid fa-flask"></i></span><h3>شعبة علوم تجريبية</h3></div><div class="pimg" id="pimg-sci"></div></section>
+      <section class="pcard" data-b="math"><div class="ph"><span class="ic"><i class="fa-solid fa-square-root-variable"></i></span><h3>شعبة الرياضيات</h3></div><div class="pimg" id="pimg-math"></div></section>
+    </div></div>
+  </div>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
 <script>
@@ -69,6 +79,7 @@ function matchFiles(names){
 }
 function applyFiles(){
   if(!FILES)return;
+  if(typeof fillProg==="function"&&!pmodal.hidden)fillProg();
   var M=matchFiles(FILES);
   document.querySelectorAll(".item[data-k]").forEach(function(b){
     var f=M[b.getAttribute("data-k")][+b.getAttribute("data-i")];
@@ -173,6 +184,51 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 document.addEventListener("click",function(e){var u=e.target.closest("[data-url]");if(u){var it=u.closest(".item");location.href="viewer.html?f="+encodeURIComponent(u.getAttribute("data-url"))+"&l="+encodeURIComponent(lv)+"&k="+it.getAttribute("data-k")+"&i="+it.getAttribute("data-i");return}var b=e.target.closest("[data-soon]");if(b)toast("سيُضاف هذا الملف قريبًا")});
 document.getElementById("lvTitle").textContent=NAMES[lv]||"المستوى";
 if(TERMS)document.getElementById("lvSub").textContent="اسحب للأعلى لتظهر الفصل الثاني ثم الثالث";
+
+/* ===== البرنامج ===== */
+var PL={"3as":{w:"ثالثه",lbl:"الثالثة",t:"برنامج السنة الثالثة ثانوي"},"2as":{w:"ثانيه",lbl:"الثانية",t:"برنامج السنة الثانية ثانوي"}},PP=PL[lv]||null;
+var BR={sci:{lbl:"علوم تجريبية",test:function(n){return n.indexOf("علوم")>-1}},math:{lbl:"رياضيات",test:function(n){return n.indexOf("رياضي")>-1}}};
+var IMG=/\.(jpe?g|png|webp)$/i;
+function findImg(key){
+  if(!FILES||!PP)return null;
+  for(var i=0;i<FILES.length;i++){var nm=FILES[i];if(!IMG.test(nm))continue;var n=nz(nm.replace(IMG,""));
+    if(n.indexOf("برنامج")>-1&&n.indexOf(PP.w)>-1&&BR[key].test(n))return nm}
+  return null;
+}
+function showImg(key,src){var box=document.getElementById("pimg-"+key);box.innerHTML="<a href=\""+src+"\" target=_blank rel=noopener><img alt=\"\" src=\""+src+"\"></a>"}
+function noImg(key){document.getElementById("pimg-"+key).innerHTML="<div class=empty><i class=\"fa-regular fa-clock\"></i>قريبًا، سيُضاف البرنامج هنا</div>"}
+function probeImg(key,list,i){
+  if(i>=list.length){noImg(key);return}
+  var im=new Image();im.onload=function(){showImg(key,encodeURIComponent(list[i]))};im.onerror=function(){probeImg(key,list,i+1)};im.src=encodeURIComponent(list[i]);
+}
+function fillProg(){
+  if(!PP)return;
+  ["sci","math"].forEach(function(key){
+    var f=findImg(key);
+    if(f){showImg(key,encodeURIComponent(f));return}
+    var base="برنامج "+PP.lbl+" "+BR[key].lbl,c=[];["jpg","jpeg","png","webp"].forEach(function(e){c.push(base+"."+e)});
+    probeImg(key,c,0);
+  });
+}
+var psheet=document.getElementById("psheet"),pwin=document.getElementById("pwin"),pmodal=document.getElementById("prog");
+function pupd(){
+  var cards=pwin.querySelectorAll(".pcard"),H=pwin.clientHeight+12,p=cl(psheet.scrollTop/320);
+  cards[0].style.transform="translateY("+(-12*p)+"px) scale("+(1-0.04*p)+")";
+  cards[1].style.transform="translateY("+((1-p)*H)+"px)";
+}
+function popen(){
+  document.getElementById("ptitle").textContent=PP.t;
+  pmodal.hidden=false;document.body.style.overflow="hidden";psheet.scrollTop=0;
+  document.getElementById("prun").style.height=(pwin.clientHeight+320)+"px";
+  fillProg();pupd();
+}
+function pclose(){pmodal.hidden=true;document.body.style.overflow=""}
+if(PP){document.getElementById("progBtn").hidden=false;document.getElementById("progBtn").addEventListener("click",popen);
+  psheet.addEventListener("scroll",pupd,{passive:true});
+  document.getElementById("pclose").addEventListener("click",pclose);
+  pmodal.addEventListener("click",function(e){if(e.target===pmodal)pclose()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")pclose()});
+}
 q.addEventListener("input",render);render();loadFiles();
 </script>
 </body></html>
