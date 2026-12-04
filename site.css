@@ -112,3 +112,21 @@ header a{color:inherit}
 .searchbar{margin:14px 0}
 .list{margin-top:16px}
 .foot-btns{margin-top:6px}
+
+/* بطاقات الأقسام الكبيرة */
+
+/* بطاقات متراكبة */
+.stack{display:block}
+.scard{position:sticky;min-height:68vh;margin-bottom:22px;padding:22px 20px;background:var(--card);border:2px solid var(--sky-d);border-radius:30px;box-shadow:0 -8px 26px rgba(46,74,42,.14)}
+.scard:nth-child(1){top:92px}.scard:nth-child(2){top:108px}.scard:nth-child(3){top:124px}
+.scard:nth-child(2){background:linear-gradient(180deg,var(--card),var(--sky))}
+.scard:nth-child(3){background:linear-gradient(180deg,var(--card),var(--sky))}
+.scard-h{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.scard-h h2{font-size:1.25rem;color:var(--ink);margin:0}
+.scard .ic{flex:none;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:var(--teal);color:#fff;font-size:1.4rem;box-shadow:0 6px 14px rgba(91,122,78,.3)}
+.scard .list{margin-top:6px}
+.tname{font-size:1.25rem;color:var(--ink);margin:6px 0 14px}
+.facts{list-style:none;display:flex;flex-direction:column;gap:12px;margin:0 0 18px;padding:0}
+.facts li{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-radius:20px;background:var(--bg);border:1px solid var(--sky-d)}
+.facts li i{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--teal);color:#fff;font-size:1.05rem}
+.facts li span{color:var(--ink);font-weight:600;line-height:1.9;padding-top:2px}
