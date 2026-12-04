@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0GGCMZSSMV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-0GGCMZSSMV");</script>
+<meta charset="UTF-8">
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);window.toggleTheme=function(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',n==='dark'?'#0b140d':'#2e4a2a')}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="logo.jpg">
+<meta name="theme-color" content="#2e4a2a">
+<title>عرض الملف | الأستاذة مروة خمالي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="site.css">
+
+<style>
+.vtitle{text-align:center;margin:4px 0 6px}
+.vtitle small{display:block;color:var(--muted);font-weight:700;font-size:1rem;margin-bottom:4px}
+.vtitle h1{font-size:clamp(1.4rem,6vw,2rem);color:var(--ink);font-weight:800;line-height:1.6}
+.vframe{position:relative;border:4px solid var(--teal);border-radius:30px;background:var(--sky);box-shadow:0 10px 30px rgba(46,74,42,.18);overflow:hidden}
+.vscroll{height:62vh;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:14px;-webkit-overflow-scrolling:touch}
+.pg{background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.18);position:relative;flex:none;overflow:hidden;margin:0 auto}
+.pg canvas{display:block;width:100%;height:100%}
+.vcount{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(23,38,26,.88);color:#fff;padding:9px 22px;border-radius:999px;font-weight:700;font-size:.95rem;pointer-events:none;white-space:nowrap}
+.vmsg{padding:40px 16px;text-align:center;color:var(--muted)}
+.vmsg i{display:block;font-size:2rem;color:var(--sky-d);margin-bottom:8px}
+.vbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vbtns .btn{text-decoration:none}
+.btn.main{border:0;background:linear-gradient(135deg,#5b7a4e,#8fa877);color:#fff;box-shadow:0 8px 20px rgba(91,122,78,.3)}
+.btn.main i{color:#fff}
+.vtools{display:none}
+body.full header,body.full .vtitle,body.full .vbtns,body.full footer,body.full .vcount{display:none}
+body.full main{padding:0;max-width:none}
+body.full .vframe{position:fixed;inset:0;z-index:80;border:0;border-radius:0;background:#f1eedf}
+:root[data-theme=dark] body.full .vframe{background:#0f1b12}
+body.full .vscroll{height:100%;padding:56px 0 16px;gap:10px}
+body.full .vtools{display:flex;position:fixed;top:8px;left:8px;right:8px;z-index:90;gap:8px;justify-content:space-between;pointer-events:none}
+body.full .vtools button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(23,38,26,.88);color:#fff;font-size:1.05rem;cursor:pointer}
+body.full .vtools .z{display:flex;gap:8px}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="logo.jpg" alt=""><div>الأستاذة مروة</div></a>
+  <button type="button" class="theme-btn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i><span class="lbl-night">الوضع الليلي</span><span class="lbl-day">الوضع النهاري</span></button>
+</header>
+<main>
+  <div class="vtitle"><small>الأستاذة مروة خمالي</small><h1 id="vt">الملف</h1></div>
+  <section class="vframe" id="vframe">
+    <div class="vtools"><button type="button" id="vclose" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button><span class="z"><button type="button" id="zout" aria-label="تصغير"><i class="fa-solid fa-minus"></i></button><button type="button" id="zin" aria-label="تكبير"><i class="fa-solid fa-plus"></i></button></span></div>
+    <div class="vscroll" id="vs"><div class="vmsg"><i class="fa-regular fa-clock"></i>جارٍ تحميل الملف...</div></div>
+    <div class="vcount" id="vc" hidden><span>الصفحة</span><b id="vcur">1</b><span>/</span><b id="vtot">1</b></div>
+  </section>
+  <div class="vbtns">
+    <a class="btn main" id="dl" href="#" download><i class="fa-solid fa-download"></i>تحميل الملف</a>
+    <button type="button" class="btn line" id="vw"><i class="fa-solid fa-expand"></i>عرض الملف</button>
+    <a class="btn solid" href="index.html"><i class="fa-solid fa-house"></i>الرئيسية</a>
+    <a class="btn solid" id="chg" href="index.html#levels"><i class="fa-solid fa-layer-group"></i>تغيير الوحدة</a>
+  </div>
+</main>
+<footer><p><b>الأستاذة مروة خمالي</b> · علوم الطبيعة والحياة</p><p>معًا نحو التفوق 🌿</p></footer>
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+var P=new URLSearchParams(location.search),F=P.get("f"),LV=P.get("l"),K=P.get("k"),I=+P.get("i"),WORD={lessons:"ملخص",exercises:"تمارين",texts:"مخططات"};
+var vs=document.getElementById("vs"),zoom=1,pages=[];
+var url=F?encodeURIComponent(F):"";
+var t=(DATA[LV]&&DATA[LV][K]&&DATA[LV][K][I])?DATA[LV][K][I].t:"";
+document.getElementById("vt").textContent=t?(WORD[K]+" "+t):(F||"الملف").replace(/\.pdf$/i,"");
+document.title=document.getElementById("vt").textContent+" | الأستاذة مروة";
+var dl=document.getElementById("dl");dl.href=url;dl.setAttribute("download",F||"file.pdf");
+document.getElementById("chg").href=LV?("level.html?l="+encodeURIComponent(LV)):"index.html#levels";
+function msg(m){vs.innerHTML="<div class=vmsg><i class=\"fa-solid fa-circle-exclamation\"></i>"+m+"</div>"}
+function setW(){var w=Math.round(zoom*100);pages.forEach(function(p){p.el.style.width=w+"%"});vs.style.alignItems=zoom>1?"flex-start":"stretch"}
+function load(){
+  if(!F){msg("لم يتم تحديد ملف");return}
+  if(!window.pdfjsLib){msg("تعذر تحميل عارض الملفات، استعملي زر تحميل الملف");return}
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  pdfjsLib.getDocument(url).promise.then(function(doc){
+    vs.innerHTML="";document.getElementById("vtot").textContent=doc.numPages;document.getElementById("vc").hidden=false;
+    var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!e.target._done){e.target._done=1;draw(doc,e.target)}})},{root:vs,rootMargin:"600px 0px"});
+    var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>0.3)document.getElementById("vcur").textContent=e.target._n})},{root:vs,threshold:[0.3,0.6]});
+    doc.getPage(1).then(function(p1){
+      var v=p1.getViewport({scale:1}),ar=v.width/v.height;
+      for(var n=1;n<=doc.numPages;n++){
+        var d=document.createElement("div");d.className="pg";d._n=n;d.style.aspectRatio=v.width+" / "+v.height;d.style.width="100%";
+        vs.appendChild(d);pages.push({el:d});obs.observe(d);seen.observe(d);
+      }
+    });
+  }).catch(function(){msg("تعذر عرض الملف هنا. اضغطي تحميل الملف لفتحه.")});
+}
+function draw(doc,el){
+  doc.getPage(el._n).then(function(pg){
+    var v0=pg.getViewport({scale:1}),sc=Math.min(1100/v0.width,3),v=pg.getViewport({scale:sc});
+    var c=document.createElement("canvas");c.width=v.width;c.height=v.height;el.appendChild(c);
+    pg.render({canvasContext:c.getContext("2d"),viewport:v});
+  });
+}
+function full(on){document.body.classList.toggle("full",on);zoom=1;setW();vs.scrollTop=0}
+document.getElementById("vw").addEventListener("click",function(){full(true)});
+document.getElementById("vclose").addEventListener("click",function(){full(false)});
+document.getElementById("zin").addEventListener("click",function(){zoom=Math.min(3,zoom+0.5);setW()});
+document.getElementById("zout").addEventListener("click",function(){zoom=Math.max(1,zoom-0.5);setW()});
+load();
+</script>
+</body></html>
