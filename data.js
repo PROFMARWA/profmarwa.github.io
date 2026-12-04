@@ -37,7 +37,7 @@ var DATA = {
       { t: "تحويل الطاقة الكيميائية الكامنة إلى طاقة قابلة للاستعمال (التنفس والتخمر)", u: "" }
     ]
   },
-  "2as": { lessons: [], exercises: [], texts: [] },
+  "2as": { lessons: [], exercises: [], texts: [] }, // لكل درس أضف term: 1 أو 2 أو 3 (الفصل)
   "1as": { lessons: [], exercises: [], texts: [] },
   "4am": { lessons: [], exercises: [], texts: [] }
 };
