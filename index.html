@@ -15,11 +15,11 @@
 <meta name="google-site-verification" content="1RZ525bQBmyQ-bM1f74TaerKX5sEN659aGbwYkOr0xc">
 
 <meta charset="UTF-8">
-<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);window.toggleTheme=function(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',n==='dark'?'#0c1829':'#1f4470')}})()</script>
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);window.toggleTheme=function(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',n==='dark'?'#0b140d':'#2e4a2a')}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="موقع الأستاذة مروة خمالي لمادة علوم الطبيعة والحياة: دروس وملخصات وتمارين محلولة ونصوص علمية ومخططات.">
 <link rel="icon" href="logo.jpg">
-<meta name="theme-color" content="#1f4470">
+<meta name="theme-color" content="#2e4a2a">
 <title>الأستاذة مروة خمالي | علوم الطبيعة والحياة</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,8 +28,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-:root{--teal:#4a74a8;--teal-d:#1f4470;--sky:#dee5f1;--sky-d:#b5c4e0;--earth:#7ca4ce;--earth-d:#3f6a9f;--bg:#eaeef6;--card:#fff;--ink:#16375d;--muted:#5a6f8e;--bg2:#f8f9fd}
-:root[data-theme=dark]{--bg:#0f1b2e;--card:#182740;--ink:#e6edf7;--muted:#a6b6cf;--sky:#243a5c;--earth:#33507d;--earth-d:#cfdcf0;--teal:#8fb2dc;--teal-d:#0c1829;--bg2:#152238}
+:root{--teal:#5b7a4e;--teal-d:#2e4a2a;--sky:#d7dabf;--sky-d:#a1b68b;--earth:#8fa877;--earth-d:#4d6b3f;--bg:#f4f1e3;--card:#fffdf6;--ink:#26441f;--muted:#6b7a5e;--bg2:#fdf9f0}
+:root[data-theme=dark]{--bg:#0f1b12;--card:#17261a;--ink:#eaf0e0;--muted:#aebf9f;--sky:#263a28;--earth:#3a5a3c;--earth-d:#d9e6c8;--teal:#9cc08a;--teal-d:#0b140d;--bg2:#142218}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,var(--bg2),var(--bg)) fixed;color:var(--ink);line-height:1.7;min-height:100vh}
@@ -40,15 +40,15 @@ a{color:inherit;text-decoration:none}
 /* ---------- الشعار الدائري (ثابت) ---------- */
 .logo-c{width:var(--s,150px);height:var(--s,150px);border-radius:50%;border:5px solid #fff;overflow:hidden;background:#fff;box-shadow:0 12px 34px rgba(0,0,0,.3)}
 .logo-c img{width:100%;height:100%;object-fit:cover;display:block}
-.hero .logo-c{--s:130px;border-color:var(--sky);box-shadow:0 8px 22px rgba(74,116,168,.25)}
+.hero .logo-c{--s:130px;border-color:var(--sky);box-shadow:0 8px 22px rgba(91,122,78,.25)}
 
 /* ---------- الترحيب ---------- */
-#splash{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#12294a,#4a74a8 60%,#7ca4ce);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;transition:opacity .7s,visibility .7s;cursor:pointer}
+#splash{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#1b3320,#5b7a4e 60%,#8fa877);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;transition:opacity .7s,visibility .7s;cursor:pointer}
 #splash.hide{opacity:0;visibility:hidden}
 #splash .logo-c{--s:min(62vw,280px);animation:pop .7s ease both}
 .loader{width:min(70vw,300px);animation:fade .8s .5s both}
 .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
-.bar i{display:block;height:100%;width:1%;background:linear-gradient(90deg,#dee5f1,#fff);border-radius:99px}
+.bar i{display:block;height:100%;width:1%;background:linear-gradient(90deg,#d7dabf,#fff);border-radius:99px}
 .pct{margin-top:8px;font-weight:600;font-variant-numeric:tabular-nums;direction:ltr}
 #splash h1{font-size:clamp(1.4rem,6vw,2.3rem);font-weight:700;animation:fade .8s .3s both}
 #splash p{font-size:clamp(1rem,4vw,1.3rem);color:var(--sky);direction:ltr;animation:fade .8s .5s both}
@@ -68,7 +68,7 @@ nav a:active{transform:scale(.95)}
 
 main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
 .view{display:flex;flex-direction:column;gap:22px;animation:fade .45s ease both}
-.big{background:var(--card);border-radius:26px;padding:22px;box-shadow:0 8px 30px rgba(74,116,168,.10);border:1px solid rgba(181,196,224,.35)}
+.big{background:var(--card);border-radius:26px;padding:22px;box-shadow:0 8px 30px rgba(91,122,78,.10);border:1px solid rgba(161,182,139,.35)}
 .big>h2{font-size:1.2rem;color:var(--teal);margin-bottom:4px}
 .big>p.lead{color:var(--muted);font-size:.92rem;margin-bottom:16px}
 
@@ -76,7 +76,7 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:10px 0 6px}
 .hero h1{font-size:clamp(1.5rem,6vw,2.1rem);color:var(--teal);margin-top:14px}
 .hero p{color:var(--muted)}
-.theme-btn{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-size:1.1rem;cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .2s}
+.theme-btn{flex:none;height:42px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,background .2s}
 .theme-btn:hover{background:rgba(255,255,255,.15)}.theme-btn:active{transform:scale(.9)}
 .theme-btn .fa-sun{color:#ffc94d}
 .theme-btn .fa-moon{display:none}
@@ -85,12 +85,26 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
 .hero{align-items:flex-start;text-align:right;gap:14px;padding:26px 4px 8px}
 .hero h1{font-size:clamp(1.9rem,8vw,2.8rem);font-weight:700;line-height:1.5;color:var(--ink);margin-top:0}
 :root[data-theme=dark] .hero h1{color:#fff}
-.hero h1 span{color:#4a8fe0}
+.hero h1 span{color:#5b7a4e}
 .hero p{font-size:1.1rem;font-weight:300;color:var(--muted);max-width:30em}
-:root[data-theme=dark] .hero p{color:#e6edf7}
-.start{display:inline-flex;align-items:center;gap:12px;margin-top:10px;padding:16px 40px;border-radius:999px;background:linear-gradient(135deg,#4a74a8,#7ca4ce);color:#fff;font-size:1.15rem;font-weight:700;box-shadow:0 10px 24px rgba(74,116,168,.35);transition:transform .2s,box-shadow .2s}
+:root[data-theme=dark] .hero p{color:#eaf0e0}
+.searchbar{display:flex;align-items:center;gap:10px;padding:8px;border-radius:999px;background:var(--card);border:2px solid var(--earth);box-shadow:0 6px 20px rgba(91,122,78,.18)}
+.searchbar input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;padding:6px 8px}
+.sbtn{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#5b7a4e,#8fa877);color:#fff;font-size:1.1rem;cursor:pointer}
+.searchbar:focus-within{border-color:var(--teal)}
+.sres{background:var(--card);border:1px solid var(--sky-d);border-radius:20px;padding:8px;display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow-y:auto}
+.sres a,.sres p{padding:10px 14px;border-radius:14px;font-size:.92rem}
+.sres a{display:flex;flex-direction:column}.sres a small{color:var(--muted)}
+.sres a:hover{background:var(--sky)}.sres p{color:var(--muted);text-align:center}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{height:54px;display:flex;align-items:center;justify-content:center;padding:0 10px;border-radius:999px;font:inherit;font-size:.95rem;font-weight:700;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:active{transform:scale(.96)}
+.btn.solid{border:0;background:linear-gradient(135deg,#5b7a4e,#8fa877);color:#fff;box-shadow:0 8px 20px rgba(91,122,78,.3)}
+.btn.line{background:var(--card);color:var(--ink);border:2px solid var(--teal)}
+#examTxt{transition:opacity .25s,transform .25s}#examTxt.out{opacity:0;transform:translateY(6px)}
+.start{display:inline-flex;align-items:center;gap:12px;margin-top:10px;padding:16px 40px;border-radius:999px;background:linear-gradient(135deg,#5b7a4e,#8fa877);color:#fff;font-size:1.15rem;font-weight:700;box-shadow:0 10px 24px rgba(91,122,78,.35);transition:transform .2s,box-shadow .2s}
 .start i{transition:transform .2s}
-.start:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(74,116,168,.45)}
+.start:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(91,122,78,.45)}
 .start:hover i{transform:translateX(-6px)}
 .start:active{transform:scale(.96)}
 
@@ -98,8 +112,8 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
 .feat{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:var(--bg);transition:transform .2s,background .2s}
 .feat:hover{transform:translateX(-4px);background:var(--sky)}
 .feat .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:1.2rem;background:var(--teal)}
-.feat:nth-child(2) .ic{background:#7ca4ce}
-.feat:nth-child(3) .ic{background:#6b93c6}
+.feat:nth-child(2) .ic{background:#8fa877}
+.feat:nth-child(3) .ic{background:#8aa874}
 .feat h3{font-size:.98rem}
 .feat p{font-size:.82rem;color:var(--muted)}
 
@@ -108,21 +122,21 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
 .soc i{font-size:1.6rem}
 .soc b{font-size:.82rem;font-weight:600}
 .soc small{font-size:.72rem;opacity:.9}
-.soc.ig{background:linear-gradient(135deg,#4a74a8,#5f8dc0)}
-.soc.tg{background:linear-gradient(135deg,#7ca4ce,#95b2d6)}
-.soc.fb{background:linear-gradient(135deg,#5a86bd,#8fb2dc)}
+.soc.ig{background:linear-gradient(135deg,#5b7a4e,#7a9a66)}
+.soc.tg{background:linear-gradient(135deg,#8fa877,#b7c8a0)}
+.soc.fb{background:linear-gradient(135deg,#6f8f5f,#9cc08a)}
 .soc:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(0,0,0,.18)}
 .soc:active{transform:scale(.96)}
 
 /* ---------- نافذة التعريف ---------- */
-.tag{display:inline-block;padding:12px 22px;border:0;border-radius:999px;background:linear-gradient(135deg,#4a74a8,#7ca4ce);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(74,116,168,.3);transition:transform .15s,box-shadow .2s}
-.tag:hover{box-shadow:0 10px 22px rgba(74,116,168,.4)}
+.tag{display:inline-block;padding:12px 22px;border:0;border-radius:999px;background:linear-gradient(135deg,#5b7a4e,#8fa877);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(91,122,78,.3);transition:transform .15s,box-shadow .2s}
+.tag:hover{box-shadow:0 10px 22px rgba(91,122,78,.4)}
 .tag:active{transform:scale(.95)}
-#about{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(22,55,93,.55);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#about{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(38,68,31,.55);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 #about.open{opacity:1;visibility:visible}
-.sheet{width:100%;max-width:560px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;border-radius:30px;background:linear-gradient(160deg,#fff 35%,#dee5f1);box-shadow:0 20px 60px rgba(0,0,0,.35);transform:translateY(24px) scale(.97);transition:transform .3s}
+.sheet{width:100%;max-width:560px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;border-radius:30px;background:linear-gradient(160deg,#fff 35%,#d7dabf);box-shadow:0 20px 60px rgba(0,0,0,.35);transform:translateY(24px) scale(.97);transition:transform .3s}
 #about.open .sheet{transform:none}
-:root[data-theme=dark] .sheet{background:linear-gradient(160deg,#182740,#213554)}
+:root[data-theme=dark] .sheet{background:linear-gradient(160deg,#17261a,#223a26)}
 .sheet-top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px}
 .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--sky);color:var(--teal-d);font-size:1.15rem;cursor:pointer;transition:transform .15s}
 :root[data-theme=dark] .x{color:#fff}
@@ -133,21 +147,21 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
 .sheet p{color:var(--muted);font-size:.95rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{padding:9px 16px;border-radius:999px;background:var(--sky);font-weight:600;font-size:.88rem}
-.sub{padding:14px 16px;border-radius:18px;background:rgba(222,229,241,.6)}
+.sub{padding:14px 16px;border-radius:18px;background:rgba(215,218,191,.6)}
 :root[data-theme=dark] .sub{background:rgba(255,255,255,.07)}
 .sub b{display:block;color:var(--ink);margin-bottom:2px}
 .checks{list-style:none;display:flex;flex-direction:column;gap:10px}
 .checks li{display:flex;align-items:flex-start;gap:12px;font-size:.93rem}
-.checks li::before{content:"\2713";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#5f8dc0,#95b2d6);color:#fff;font-weight:700}
-.quote{padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(74,116,168,.14),rgba(124,164,206,.2));color:var(--teal);font-weight:600}
+.checks li::before{content:"\2713";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7a9a66,#b7c8a0);color:#fff;font-weight:700}
+.quote{padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(91,122,78,.14),rgba(143,168,119,.2));color:var(--teal);font-weight:600}
 .sheet{position:relative}
 .sheet::before,.sheet::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0}
-.sheet::before{top:-60px;left:-50px;width:190px;height:190px;background:radial-gradient(circle,rgba(149,178,214,.35),transparent 70%)}
-.sheet::after{bottom:-70px;right:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(95,141,192,.22),transparent 70%)}
+.sheet::before{top:-60px;left:-50px;width:190px;height:190px;background:radial-gradient(circle,rgba(183,200,160,.35),transparent 70%)}
+.sheet::after{bottom:-70px;right:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(111,143,95,.22),transparent 70%)}
 .sheet-top,.sheet-body{position:relative;z-index:1}
 .sheet-top{background:linear-gradient(#fff 70%,rgba(255,255,255,0))}
-:root[data-theme=dark] .sheet-top{background:linear-gradient(#182740 70%,rgba(24,39,64,0))}
-.sub{border:1px solid rgba(181,196,224,.35)}
+:root[data-theme=dark] .sheet-top{background:linear-gradient(#17261a 70%,rgba(23,38,26,0))}
+.sub{border:1px solid rgba(161,182,139,.35)}
 .sheet .start{align-self:center;margin-top:6px;padding:14px 34px;font-size:1rem}
 
 /* ---------- واجهة المستويات ---------- */
@@ -156,21 +170,21 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
 .back:active{transform:scale(.95)}
 .levels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .level{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 16px;border-radius:20px;background:var(--sky);min-height:130px;transition:transform .2s,box-shadow .2s}
-.level:nth-child(2){background:#e9eef6}
-.level:nth-child(3){background:#e7ecf5}
-.level:nth-child(4){background:#e3e9f4}
-:root[data-theme=dark] .level,:root[data-theme=dark] .level:nth-child(n){background:#213554}
+.level:nth-child(2){background:#eeeedf}
+.level:nth-child(3){background:#ebeedc}
+.level:nth-child(4){background:#e4e6d0}
+:root[data-theme=dark] .level,:root[data-theme=dark] .level:nth-child(n){background:#223a26}
 .level i{font-size:1.5rem;color:var(--teal)}
 .level h3{font-size:1.02rem;line-height:1.4}
 .level span{font-size:.78rem;color:var(--muted)}
 .level::after{content:"\f060";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;left:14px;bottom:14px;color:var(--teal);transition:transform .2s}
-.level:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(74,116,168,.18)}
+.level:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(91,122,78,.18)}
 .level:hover::after{transform:translateX(-5px)}
 .level:active{transform:scale(.97)}
 
 .counts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.count{flex:1 1 200px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--earth);color:#1f4470;border:0;font:inherit;cursor:pointer;text-align:right;transition:transform .15s,filter .2s}
-:root[data-theme=dark] .count{color:#f0f3f9}
+.count{flex:1 1 200px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--earth);color:#2e4a2a;border:0;font:inherit;cursor:pointer;text-align:right;transition:transform .15s,filter .2s}
+:root[data-theme=dark] .count{color:#f4f2e4}
 .count:hover{filter:brightness(1.05)}
 .count:active{transform:scale(.97)}
 .count i{font-size:1.1rem}
@@ -189,6 +203,26 @@ footer b{color:#fff}
   .feat{flex-direction:column;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+header{background:var(--bg2);color:var(--ink);box-shadow:none;border-bottom:1.5px solid var(--sky-d)}
+header a{color:inherit}
+.brand img{border-color:#c59f54}
+.theme-btn{color:var(--ink);border-color:#c59f54}
+.theme-btn:hover{background:rgba(197,159,84,.16)}
+:root[data-theme=dark] header{background:var(--teal-d);color:#fff}
+:root[data-theme=dark] .theme-btn{color:#fff}
+.hero h1 span{display:inline-block;background:var(--sky);color:var(--ink);padding:2px 18px;border-radius:999px;margin-top:8px}
+:root[data-theme=dark] .hero h1 span{background:#263a28;color:#d9e6c8}
+:root[data-theme=dark] .hero h1{color:#eaf0e0}
+.hero p{display:flex;align-items:center;gap:10px;width:100%;color:var(--ink);font-weight:400;font-size:1.05rem;max-width:none}
+.hero p::before,.hero p::after{content:"";flex:1;height:1.5px;background:#c59f54;opacity:.8}
+:root[data-theme=dark] .hero p{color:#eaf0e0}
+.searchbar{border-color:var(--sky-d);box-shadow:0 4px 14px rgba(91,122,78,.12)}
+.sbtn{background:#5b7a4e}
+.btn{gap:12px;height:58px;border-radius:26px;font-size:.95rem}
+.btn.solid,.btn.line{background:var(--card);color:var(--ink);border:2px solid var(--sky-d);box-shadow:0 6px 14px rgba(91,122,78,.14)}
+.btn i{font-size:1.35rem;color:#345930}
+:root[data-theme=dark] .btn i{color:#9cc08a}
+#examTxt{border-bottom:2px solid #c59f54;padding-bottom:1px}
 </style>
 </head>
 
@@ -205,7 +239,7 @@ footer b{color:#fff}
 
 <header>
   <a class="brand" href="index.html"><img src="logo.jpg" alt=""><div>الأستاذة مروة</div></a>
-  <button type="button" class="theme-btn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i></button>
+  <button type="button" class="theme-btn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i><span>الوضع الليلي</span></button>
 </header>
 
 <main>
@@ -216,14 +250,20 @@ footer b{color:#fff}
   <section class="hero">
     <h1>الأستاذة مروة خمالي –<br>مادة علوم الطبيعة والحياة <span>تُعاش ولا تُدرس فقط</span></h1>
     <p>معًا لتحقيق التميّز في علوم الطبيعة والحياة.</p>
-    <a class="start" href="#levels">أبدأ دراستك <i class="fa-solid fa-arrow-left"></i></a>
   </section>
 
-  <section class="big about-card">
-    <h2>تعرّف على موقعنا</h2>
-    <p class="lead">موقع تعليمي مجاني يجمع كل ما تحتاجه لمراجعة علوم الطبيعة والحياة في مكان واحد.</p>
-    <button type="button" class="tag" id="openAbout" aria-haspopup="dialog">✨ تعرّف على الموقع</button>
-  </section>
+  <form class="searchbar" id="searchForm" role="search" onsubmit="return false">
+    <button type="button" class="sbtn" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button>
+    <input type="search" id="q" placeholder="ابحث عن درس أو مادة..." autocomplete="off" aria-label="ابحث عن درس أو مادة">
+  </form>
+  <div class="sres" id="sres" hidden></div>
+
+  <div class="btns">
+    <a class="btn solid" href="#levels"><i class="fa-solid fa-graduation-cap"></i>أبدأ تعلمك</a>
+    <a class="btn solid" href="about-teacher.html"><i class="fa-solid fa-user-graduate"></i>تعرّف على الأستاذة</a>
+    <button type="button" class="btn line" id="openAbout" aria-haspopup="dialog"><i class="fa-solid fa-globe"></i>تعرّف على الموقع</button>
+    <button type="button" class="btn line" id="examBtn" aria-label="البكالوريا والبيام"><i class="fa-solid fa-file-lines"></i><span id="examTxt">البكالوريا</span></button>
+  </div>
 
   <section class="big">
     <h2>تابعونا</h2>
@@ -311,6 +351,7 @@ footer b{color:#fff}
   <p>معًا نحو التفوق 🌿</p>
 </footer>
 
+<script src="data.js"></script>
 <script>
 /* ===== التواريخ: عدليها هنا فقط ===== */
 var BAC_DATE = new Date('2027-06-07T08:00:00');
@@ -351,6 +392,36 @@ document.getElementById('closeAbout').addEventListener('click', function(){ setA
 document.getElementById('goStart').addEventListener('click', function(){ setAbout(false); });
 about.addEventListener('click', function(e){ if (e.target === about) setAbout(false); });
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setAbout(false); });
+
+
+/* ===== البحث ===== */
+(function(){
+  var LV=[{k:'3as',n:'السنة الثالثة ثانوي (البكالوريا)'},{k:'2as',n:'السنة الثانية ثانوي'},{k:'1as',n:'السنة الأولى ثانوي'},{k:'4am',n:'السنة الرابعة متوسط (شهادة التعليم المتوسط - البيام)'}];
+  var KEYS=[['lessons','الدروس والملخصات'],['exercises','التمارين والحل'],['texts','النصوص العلمية والمخططات']];
+  function norm(t){return String(t).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase().trim();}
+  var q=document.getElementById('q'),box=document.getElementById('sres');
+  function add(a,t,sub,href){var e=document.createElement('a');e.href=href;var b=document.createElement('b');b.textContent=t;e.appendChild(b);if(sub){var s=document.createElement('small');s.textContent=sub;e.appendChild(s);}a.appendChild(e);}
+  q.addEventListener('input',function(){
+    var v=norm(q.value);box.textContent='';
+    if(!v){box.hidden=true;return;}
+    var n=0;
+    LV.forEach(function(l){if(norm(l.n).indexOf(v)>-1){add(box,l.n,'المستوى','level.html?l='+l.k);n++;}});
+    var D=(typeof DATA!=='undefined')?DATA:{};
+    LV.forEach(function(l){KEYS.forEach(function(k){((D[l.k]||{})[k[0]]||[]).forEach(function(x){if(norm(x.t).indexOf(v)>-1){add(box,x.t,k[1]+' · '+l.n,x.u);n++;}});});});
+    if(!n){var p=document.createElement('p');p.textContent='لا توجد نتائج مطابقة';box.appendChild(p);}
+    box.hidden=false;
+  });
+})();
+
+/* ===== زر البكالوريا / البيام المتبدّل ===== */
+(function(){
+  var t=document.getElementById('examTxt'),L=['البكالوريا','البيام'],i=0;
+  setInterval(function(){t.classList.add('out');setTimeout(function(){i=(i+1)%2;t.textContent=L[i];t.classList.remove('out');},250);},2500);
+  document.getElementById('examBtn').addEventListener('click',function(){
+    location.hash='#levels';
+    setTimeout(function(){var c=document.querySelector('.counts');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});},120);
+  });
+})();
 
 /* ===== العدّادات ===== */
 function pad(n){ return String(n).padStart(2,'0'); }
