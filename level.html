@@ -15,22 +15,24 @@
 </head><body>
 <header>
   <a class="brand" href="index.html"><img src="logo.jpg" alt=""><div>الأستاذة مروة</div></a>
-  <nav><a href="index.html">الرئيسية</a><a href="about-site.html" >حول الموقع</a><a href="about-teacher.html" >حول الأستاذة</a></nav>
   <button type="button" class="theme-btn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i><span>الوضع الليلي</span></button>
 </header>
 <main>
   <section class="big">
     <h1 id="lvTitle">المستوى</h1>
     <p id="lvSub">اختر القسم الذي تريده</p>
+    <form class="searchbar" role="search" onsubmit="return false"><button type="button" class="sbtn" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button><input type="search" id="q" placeholder="ابحث عن درس..." autocomplete="off"></form>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" data-k="lessons" aria-selected="true"><i class="fa-solid fa-book"></i> الدروس والملخصات</button>
-      <button class="tab" role="tab" data-k="exercises" aria-selected="false"><i class="fa-solid fa-pen-to-square"></i> التمارين والحل</button>
-      <button class="tab" role="tab" data-k="texts" aria-selected="false"><i class="fa-solid fa-diagram-project"></i> النصوص العلمية والمخططات</button>
+      <button class="tab" role="tab" data-k="exercises" aria-selected="false"><i class="fa-solid fa-pen-to-square"></i> التمارين</button>
+      <button class="tab" role="tab" data-k="texts" aria-selected="false"><i class="fa-solid fa-diagram-project"></i> المخططات</button>
     </div>
-    <input class="search" id="q" type="search" placeholder="ابحث عن درس...">
     <div class="list" id="list" aria-live="polite"></div>
   </section>
-  <a class="pill" href="index.html" style="align-self:flex-start"><i class="fa-solid fa-arrow-right"></i> تغيير المستوى</a>
+  <div class="btns foot-btns">
+    <a class="btn solid" href="index.html#levels"><i class="fa-solid fa-layer-group"></i>تغيير المستوى</a>
+    <a class="btn solid" href="index.html"><i class="fa-solid fa-house"></i>الرئيسية</a>
+  </div>
 </main>
 <footer><p><b>الأستاذة مروة خمالي</b> · علوم الطبيعة والحياة</p><p>معًا نحو التفوق 🌿</p></footer>
 <script src="data.js"></script>
