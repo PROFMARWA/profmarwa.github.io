@@ -223,6 +223,9 @@ header a{color:inherit}
 .btn i{font-size:1.35rem;color:#345930}
 :root[data-theme=dark] .btn i{color:#9cc08a}
 #examTxt{border-bottom:2px solid #c59f54;padding-bottom:1px}
+.theme-btn .lbl-day{display:none}
+:root[data-theme=dark] .theme-btn .lbl-night{display:none}
+:root[data-theme=dark] .theme-btn .lbl-day{display:inline}
 </style>
 </head>
 
@@ -232,14 +235,14 @@ header a{color:inherit}
 <div id="splash" role="dialog" aria-label="ترحيب">
   <div class="logo-c"><img src="logo.jpg" alt="شعار الأستاذة مروة خمالي"></div>
   <h1>مرحبًا بك في موقع الأستاذة مروة خمالي</h1>
-  <p>Welcome to Prof. Marwa Khemali's website</p>
+  <p>Welcome to Prof. Marwa Khemali website</p>
   <div class="loader"><div class="bar"><i id="barFill"></i></div><div class="pct" id="pct">1%</div></div>
   <span class="skip">المس الشاشة للدخول</span>
 </div>
 
 <header>
   <a class="brand" href="index.html"><img src="logo.jpg" alt=""><div>الأستاذة مروة</div></a>
-  <button type="button" class="theme-btn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i><span>الوضع الليلي</span></button>
+  <button type="button" class="theme-btn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i><span class="lbl-night">الوضع الليلي</span><span class="lbl-day">الوضع النهاري</span></button>
 </header>
 
 <main>
