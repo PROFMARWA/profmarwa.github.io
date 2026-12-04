@@ -45,6 +45,59 @@ var lv=new URLSearchParams(location.search).get("l"),VIS=4,STEP=120,KEYS=["lesso
 var q=document.getElementById("q");
 function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
 var toastT;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},1800)}
+var WORD={lessons:"ملخصات",exercises:"تمارين",texts:"مخططات"},FILES=null,STOP="في بين الي الى من عن علي على".split(" "),NAMEW=["الاستاذه","مروه","خمالي"];
+function nz(s){return String(s).replace(/\.pdf\s*$/i,"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[^\u0621-\u064A0-9a-zA-Z]+/g," ").trim()}
+function toks(s){return nz(s).split(" ").filter(Boolean).map(function(w){return(w.length>3&&w.charAt(0)==="و"&&!/^وظيف/.test(w))?w.slice(1):w})}
+function keep(a){return a.filter(function(w){return STOP.indexOf(w)<0&&NAMEW.indexOf(w)<0})}
+function typeOf(w){if(/^ملخص/.test(w)||/^درس/.test(w))return"lessons";if(/^تمر[ي]?ن|^تمارين/.test(w))return"exercises";if(/^مخطط/.test(w))return"texts";return null}
+function matchFiles(names){
+  var items=(DATA[lv]||{}),M={lessons:{},exercises:{},texts:{}};
+  names.forEach(function(nm){
+    if(!/\.pdf$/i.test(nm))return;
+    var t=toks(nm),k=t.length?typeOf(t[0]):null;if(!k)return;
+    var C=keep(t.slice(1)),best=-1,bi=-1,tie=false,bl=0;
+    (items.lessons||[]).forEach(function(x,i){
+      var T=keep(toks(x.t)),sc=0;
+      if(T.length&&T.every(function(w){return C.indexOf(w)>-1}))sc=2;
+      else if(C.length>=2&&C.every(function(w){return T.indexOf(w)>-1}))sc=1;
+      if(sc>best||(sc===best&&sc===2&&T.length>bl)){best=sc;bi=i;tie=false;bl=T.length}
+      else if(sc===best&&sc===1){tie=true}
+    });
+    if(best>0&&!tie&&!M[k][bi])M[k][bi]=nm;
+  });
+  return M;
+}
+function applyFiles(){
+  if(!FILES)return;
+  var M=matchFiles(FILES);
+  document.querySelectorAll(".item[data-k]").forEach(function(b){
+    var f=M[b.getAttribute("data-k")][+b.getAttribute("data-i")];
+    if(f){b.setAttribute("data-url",f);b.removeAttribute("data-soon")}
+  });
+}
+function repoInfo(){
+  var h=location.hostname;if(!/\.github\.io$/.test(h))return null;
+  var seg=location.pathname.split("/")[1]||"";
+  return {owner:h.split(".")[0],repo:(seg&&seg.indexOf(".")<0)?seg:h};
+}
+function loadFiles(){
+  var cached=null;try{cached=JSON.parse(sessionStorage.getItem("lsf")||"null")}catch(e){}
+  if(cached&&Date.now()-cached.t<120000){FILES=cached.n;applyFiles();return}
+  var r=repoInfo();if(!r||!window.fetch){fallback();return}
+  fetch("https://api.github.com/repos/"+r.owner+"/"+r.repo+"/contents/").then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(a){
+    FILES=a.filter(function(f){return f.type==="file"}).map(function(f){return f.name});
+    try{sessionStorage.setItem("lsf",JSON.stringify({t:Date.now(),n:FILES}))}catch(e){}
+    applyFiles();
+  }).catch(fallback);
+}
+function fallback(){
+  document.querySelectorAll(".item[data-k]").forEach(function(b){
+    var k=b.getAttribute("data-k"),t=DATA[lv][k][+b.getAttribute("data-i")].t,c=[];
+    ["الأستاذة","الاستاذة"].forEach(function(a){[" .pdf",".pdf"].forEach(function(e){c.push(WORD[k]+" "+a+" مروة في "+t+e)})});
+    (function next(j){if(j>=c.length||!window.fetch)return;
+      fetch(encodeURIComponent(c[j]),{method:"HEAD",cache:"no-cache"}).then(function(r){if(r.ok){b.setAttribute("data-url",c[j]);b.removeAttribute("data-soon")}else next(j+1)}).catch(function(){next(j+1)})})(0);
+  });
+}
 function render(){
   var v=q.value.trim();
   KEYS.forEach(function(k){
@@ -55,11 +108,12 @@ function render(){
     var html="<div class=rail>";
     items.forEach(function(x,i){
       var inner="<span class=n>"+(i+1)+"</span><b>"+esc(x.t)+"</b>";
-      html+=x.u?"<a class=item href=\""+encodeURI(x.u)+"\" target=_blank rel=noopener>"+inner+"</a>":"<button type=button class=item data-soon=1>"+inner+"</button>";
+      html+=x.u?"<a class=item href=\""+encodeURI(x.u)+"\" target=_blank rel=noopener>"+inner+"</a>":"<button type=button class=item data-soon=1 data-k=\""+k+"\" data-i=\""+i+"\">"+inner+"</button>";
     });
     list.innerHTML=html+"</div>";
   });
   layout();
+  if(FILES)applyFiles();
 }
 function layout(){
   var v=q.value.trim();ST={};
@@ -90,8 +144,8 @@ var tick=false;
 window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;update()})}},{passive:true});
 window.addEventListener("resize",layout);window.addEventListener("load",layout);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
-document.addEventListener("click",function(e){var b=e.target.closest("[data-soon]");if(b)toast("سيُضاف هذا الملف قريبًا")});
+document.addEventListener("click",function(e){var u=e.target.closest("[data-url]");if(u){window.open(encodeURIComponent(u.getAttribute("data-url")),"_blank");return}var b=e.target.closest("[data-soon]");if(b)toast("سيُضاف هذا الملف قريبًا")});
 document.getElementById("lvTitle").textContent=NAMES[lv]||"المستوى";
-q.addEventListener("input",render);render();
+q.addEventListener("input",render);render();loadFiles();
 </script>
 </body></html>
