@@ -130,3 +130,14 @@ header a{color:inherit}
 .facts li{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-radius:20px;background:var(--bg);border:1px solid var(--sky-d)}
 .facts li i{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--teal);color:#fff;font-size:1.05rem}
 .facts li span{color:var(--ink);font-weight:600;line-height:1.9;padding-top:2px}
+
+/* أزرار الدروس داخل البطاقات */
+.scard .list{display:flex;flex-direction:column;gap:10px}
+.scard .item{width:100%;display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 14px;border-radius:22px;background:var(--card);border:2px solid var(--sky-d);box-shadow:0 4px 10px rgba(91,122,78,.10);color:var(--ink);font:inherit;font-size:.95rem;font-weight:700;text-align:right;line-height:1.6;cursor:pointer;transition:transform .15s,background .2s}
+.scard .item:hover{background:var(--sky)}.scard .item:active{transform:scale(.97)}
+.scard .item .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-size:.9rem;font-weight:700}
+.scard .item.late{display:none}
+.scard .item.late.show{display:flex;animation:dropIn .5s both}
+@keyframes dropIn{from{opacity:0;transform:translateY(-34px) scale(.96)}to{opacity:1;transform:none}}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--teal-d);color:#fff;padding:10px 20px;border-radius:999px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99}
+#toast.on{opacity:1;transform:translate(-50%,0)}
