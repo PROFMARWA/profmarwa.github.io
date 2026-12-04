@@ -144,7 +144,7 @@ var tick=false;
 window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;update()})}},{passive:true});
 window.addEventListener("resize",layout);window.addEventListener("load",layout);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
-document.addEventListener("click",function(e){var u=e.target.closest("[data-url]");if(u){window.open(encodeURIComponent(u.getAttribute("data-url")),"_blank");return}var b=e.target.closest("[data-soon]");if(b)toast("سيُضاف هذا الملف قريبًا")});
+document.addEventListener("click",function(e){var u=e.target.closest("[data-url]");if(u){var it=u.closest(".item");location.href="viewer.html?f="+encodeURIComponent(u.getAttribute("data-url"))+"&l="+encodeURIComponent(lv)+"&k="+it.getAttribute("data-k")+"&i="+it.getAttribute("data-i");return}var b=e.target.closest("[data-soon]");if(b)toast("سيُضاف هذا الملف قريبًا")});
 document.getElementById("lvTitle").textContent=NAMES[lv]||"المستوى";
 q.addEventListener("input",render);render();loadFiles();
 </script>
