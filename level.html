@@ -15,18 +15,21 @@
 </head><body>
 <header>
   <a class="brand" href="index.html"><img src="logo.jpg" alt=""><div>الأستاذة مروة</div></a>
-  <button type="button" class="theme-btn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i><span>الوضع الليلي</span></button>
+  <button type="button" class="theme-btn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i><span class="lbl-night">الوضع الليلي</span><span class="lbl-day">الوضع النهاري</span></button>
 </header>
 <main>
   <section class="big">
     <h1 id="lvTitle">المستوى</h1>
-    <p id="lvSub">اسحبي للأعلى لتظهر بقية الدروس وبطاقة القسم التالي</p>
+    <p id="lvSub">اسحبي للأعلى لتظهر بقية الدروس ثم القسم التالي</p>
     <form class="searchbar" role="search" onsubmit="return false"><button type="button" class="sbtn" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button><input type="search" id="q" placeholder="ابحث عن درس..." autocomplete="off"></form>
   </section>
     <div class="stack" id="stack">
       <section class="scard" data-k="lessons"><div class="scard-h"><span class="ic"><i class="fa-solid fa-book-open"></i></span><h2>الدروس والملخصات</h2></div><div class="list" id="list-lessons"></div></section>
+      <div class="spacer" id="sp-lessons"></div>
       <section class="scard" data-k="exercises"><div class="scard-h"><span class="ic"><i class="fa-solid fa-pen-to-square"></i></span><h2>التمارين</h2></div><div class="list" id="list-exercises"></div></section>
+      <div class="spacer" id="sp-exercises"></div>
       <section class="scard" data-k="texts"><div class="scard-h"><span class="ic"><i class="fa-solid fa-sitemap"></i></span><h2>المخططات</h2></div><div class="list" id="list-texts"></div></section>
+      <div class="spacer" id="sp-texts"></div>
     </div>
   <div class="btns foot-btns">
     <a class="btn solid" href="index.html#levels"><i class="fa-solid fa-layer-group"></i>تغيير المستوى</a>
@@ -38,29 +41,55 @@
 <script src="data.js"></script>
 <script>
 var NAMES={"3as":"طلبة السنة الثالثة ثانوي","2as":"طلبة السنة الثانية ثانوي","1as":"طلبة السنة الأولى ثانوي","4am":"طلبة السنة الرابعة متوسط"};
-var lv=new URLSearchParams(location.search).get("l"),FIRST=5,io=null;
+var lv=new URLSearchParams(location.search).get("l"),VIS=4,STEP=120,KEYS=["lessons","exercises","texts"],ST={};
 var q=document.getElementById("q");
 function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
 var toastT;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},1800)}
-function reveal(list){var late=list.querySelectorAll(".late:not(.show)");late.forEach(function(e,i){e.style.animationDelay=(i*0.18)+"s";e.classList.add("show")})}
 function render(){
   var v=q.value.trim();
-  if(io)io.disconnect();
-  io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){reveal(en.target.parentNode);io.unobserve(en.target)}})},{rootMargin:"0px 0px -45% 0px"}):null;
-  ["lessons","exercises","texts"].forEach(function(k){
-    var list=document.getElementById("list-"+k);list.innerHTML="";
+  KEYS.forEach(function(k){
+    var list=document.getElementById("list-"+k);list.innerHTML="";list.style.height="";
     if(!NAMES[lv]){list.innerHTML="<div class=empty><i class=\"fa-solid fa-circle-question\"></i>مستوى غير معروف، ارجع إلى الرئيسية</div>";return}
     var items=((DATA[lv]||{})[k]||[]).filter(function(x){return x.t.indexOf(v)>-1});
     if(!items.length){list.innerHTML="<div class=empty><i class=\"fa-regular fa-clock\"></i>"+(v?"لا توجد نتائج":"قريبًا، سيُضاف المحتوى هنا")+"</div>";return}
+    var html="<div class=rail>";
     items.forEach(function(x,i){
-      var late=!v&&i>=FIRST,cls="item"+(late?" late":"");
       var inner="<span class=n>"+(i+1)+"</span><b>"+esc(x.t)+"</b>";
-      list.insertAdjacentHTML("beforeend",x.u?"<a class=\""+cls+"\" href=\""+encodeURI(x.u)+"\" target=_blank rel=noopener>"+inner+"</a>":"<button type=button class=\""+cls+"\" data-soon=1>"+inner+"</button>");
+      html+=x.u?"<a class=item href=\""+encodeURI(x.u)+"\" target=_blank rel=noopener>"+inner+"</a>":"<button type=button class=item data-soon=1>"+inner+"</button>";
     });
-    var all=list.querySelectorAll(".item");
-    if(!v&&all.length>FIRST){ if(io)io.observe(all[FIRST-1]); else reveal(list); }
+    list.innerHTML=html+"</div>";
+  });
+  layout();
+}
+function layout(){
+  var v=q.value.trim();ST={};
+  KEYS.forEach(function(k){
+    var list=document.getElementById("list-"+k),sp=document.getElementById("sp-"+k),rail=list.firstElementChild;
+    if(rail)rail.style.transform="";
+    list.style.height="";sp.style.height="";
+    if(!rail||!rail.classList.contains("rail"))return;
+    var it=rail.querySelectorAll(".item"),n=it.length;
+    if(v||n<=VIS)return;
+    var tops=[],hs=[];for(var i=0;i<n;i++){tops.push(it[i].offsetTop);hs.push(it[i].offsetHeight)}
+    var H=0;for(var m=0;m<=n-VIS;m++){H=Math.max(H,tops[m+VIS-1]+hs[m+VIS-1]-tops[m])}
+    var R=(n-VIS)*STEP;
+    list.style.height=H+"px";sp.style.height=(R+90)+"px";
+    ST[k]={rail:rail,tops:tops,n:n,R:R,card:list.parentNode,sp:sp};
+  });
+  update();
+}
+function update(){
+  Object.keys(ST).forEach(function(k){
+    var s=ST[k],p=(s.card.getBoundingClientRect().bottom-s.sp.getBoundingClientRect().top)/s.R;
+    p=Math.max(0,Math.min(1,p));
+    var x=p*(s.n-VIS),m=Math.floor(x),f=x-m,m2=Math.min(m+1,s.n-VIS);
+    s.rail.style.transform="translateY(-"+(s.tops[m]+(s.tops[m2]-s.tops[m])*f)+"px)";
   });
 }
+var tick=false;
+window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;update()})}},{passive:true});
+window.addEventListener("resize",layout);window.addEventListener("load",layout);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 document.addEventListener("click",function(e){var b=e.target.closest("[data-soon]");if(b)toast("سيُضاف هذا الملف قريبًا")});
 document.getElementById("lvTitle").textContent=NAMES[lv]||"المستوى";
 q.addEventListener("input",render);render();
