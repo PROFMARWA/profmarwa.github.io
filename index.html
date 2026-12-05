@@ -231,6 +231,10 @@ header a{color:inherit}
 .hero-art{position:absolute;right:0;top:4px;width:34%;max-width:150px;height:auto;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(46,74,42,.18))}
 .hero h1{width:64%;margin-right:auto;margin-left:0;font-size:clamp(1.35rem,6.2vw,2.2rem)}
 @media(min-width:520px){.hero h1{width:70%}}
+.hero{min-height:calc(min(38vw,170px)*1.62 + 14px)}
+.hero p{margin-top:auto}
+.hero-art{width:38%;max-width:170px;border-radius:24px;border:3px solid var(--sky-d);box-shadow:0 8px 20px rgba(46,74,42,.2);filter:none;object-fit:cover}
+.hero h1{width:60%}
 </style>
 </head>
 
@@ -256,7 +260,7 @@ header a{color:inherit}
 <div id="homeView" class="view">
 
   <section class="hero">
-    <img class="hero-art" src="microscope.png" alt="" aria-hidden="true">
+    <img class="hero-art" src="hero.jpg" alt="" aria-hidden="true">
     <h1>الأستاذة مروة خمالي&nbsp;–<br>مادة علوم الطبيعة والحياة <span>تُعاش ولا تُدرس فقط</span></h1>
     <p>معًا لتحقيق التميّز في علوم الطبيعة والحياة.</p>
   </section>
