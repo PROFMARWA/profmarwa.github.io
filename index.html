@@ -246,7 +246,6 @@ header a{color:inherit}
   <h1>مرحبًا بك في موقع الأستاذة مروة خمالي</h1>
   <p>Welcome to Prof Marwa Khemali website</p>
   <div class="loader"><div class="bar"><i id="barFill"></i></div><div class="pct" id="pct">1%</div></div>
-  <span class="skip">المس الشاشة للدخول</span>
 </div>
 
 <header>
@@ -453,6 +452,34 @@ tick(); setInterval(tick, 1000);
   var b = document.getElementById(id);
   b.addEventListener('click', function(){ b.classList.toggle('flip'); });
 });
+</script>
+<button type="button" class="share-fab" id="shareFab" aria-label="مشاركة الموقع"><i class="fa-solid fa-arrow-up-from-bracket"></i></button>
+<style>
+.share-fab{position:fixed;left:16px;bottom:20px;z-index:60;width:54px;height:54px;border-radius:50%;border:0;display:grid;place-items:center;background:#5b7a4e;color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 8px 20px rgba(46,74,42,.35);transition:transform .15s}
+.share-fab:active{transform:scale(.9)}
+:root[data-theme=dark] .share-fab{background:#e9e4cf;color:#26441f;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+body.full .share-fab{display:none}
+#shareToast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#2e4a2a;color:#fff;padding:10px 20px;border-radius:999px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:130}
+#shareToast.on{opacity:1;transform:translate(-50%,0)}
+body{padding-bottom:76px}
+</style>
+<div id="shareToast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var b=document.getElementById("shareFab"),t=document.getElementById("shareToast"),tm;
+  function note(m){t.textContent=m;t.classList.add("on");clearTimeout(tm);tm=setTimeout(function(){t.classList.remove("on")},2000)}
+  function url(){return(location.origin&&location.origin!=="null")?location.origin+location.pathname+location.search:location.href.split("#")[0]}
+  function copy(u){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){note("تم نسخ رابط الموقع")},function(){old(u)});return}
+    old(u);
+  }
+  function old(u){var a=document.createElement("textarea");a.value=u;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");note("تم نسخ رابط الموقع")}catch(e){note(u)}document.body.removeChild(a)}
+  b.addEventListener("click",function(){
+    var u=url();
+    if(navigator.share){navigator.share({title:"الأستاذة مروة خمالي - علوم الطبيعة والحياة",text:"موقع تعليمي يجمع دروس علوم الطبيعة والحياة",url:u}).catch(function(){})}
+    else copy(u);
+  });
+})();
 </script>
 </body>
 </html>
