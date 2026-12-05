@@ -79,7 +79,7 @@ function matchFiles(names){
 }
 function applyFiles(){
   if(!FILES)return;
-  if(typeof fillProg==="function"&&!pmodal.hidden)fillProg();
+  if(typeof fillProg==="function")fillProg();
   var M=matchFiles(FILES);
   document.querySelectorAll(".item[data-k]").forEach(function(b){
     var f=M[b.getAttribute("data-k")][+b.getAttribute("data-i")];
@@ -195,19 +195,31 @@ function findImg(key){
     if(n.indexOf("برنامج")>-1&&n.indexOf(PP.w)>-1&&BR[key].test(n))return nm}
   return null;
 }
-function showImg(key,src){var box=document.getElementById("pimg-"+key);box.innerHTML="<a href=\""+src+"\" target=_blank rel=noopener><img alt=\"\" src=\""+src+"\"></a>"}
-function noImg(key){document.getElementById("pimg-"+key).innerHTML="<div class=empty><i class=\"fa-regular fa-clock\"></i>قريبًا، سيُضاف البرنامج هنا</div>"}
-function probeImg(key,list,i){
-  if(i>=list.length){noImg(key);return}
-  var im=new Image();im.onload=function(){showImg(key,encodeURIComponent(list[i]))};im.onerror=function(){probeImg(key,list,i+1)};im.src=encodeURIComponent(list[i]);
+var SHOWN={sci:"",math:""};
+function spin(key){var b=document.getElementById("pimg-"+key);if(!SHOWN[key])b.innerHTML="<div class=empty><i class=\"fa-solid fa-spinner fa-spin\"></i>جارٍ تحميل البرنامج...</div>"}
+function showImg(key,src){
+  if(SHOWN[key]===src)return;SHOWN[key]=src;
+  var box=document.getElementById("pimg-"+key);
+  box.innerHTML="<a href=\""+src+"\" target=_blank rel=noopener><img alt=\"\" decoding=async src=\""+src+"\"></a><small class=zh>اضغط على الصورة لتكبيرها</small>";
+}
+function noImg(key){if(SHOWN[key])return;document.getElementById("pimg-"+key).innerHTML="<div class=empty><i class=\"fa-regular fa-clock\"></i>قريبًا، سيُضاف البرنامج هنا</div>"}
+function probeImg(key,list){
+  var fails=0,done=false;
+  list.forEach(function(nm){
+    var im=new Image();
+    im.onload=function(){if(!done){done=true;showImg(key,encodeURIComponent(nm))}};
+    im.onerror=function(){fails++;if(fails===list.length&&!done)noImg(key)};
+    im.src=encodeURIComponent(nm);
+  });
 }
 function fillProg(){
   if(!PP)return;
   ["sci","math"].forEach(function(key){
+    spin(key);
     var f=findImg(key);
-    if(f){showImg(key,encodeURIComponent(f));return}
+    if(f){var src=encodeURIComponent(f),im=new Image();im.onload=function(){showImg(key,src)};im.onerror=function(){noImg(key)};im.src=src;return}
     var base="برنامج "+PP.lbl+" "+BR[key].lbl,c=[];["jpg","jpeg","png","webp"].forEach(function(e){c.push(base+"."+e)});
-    probeImg(key,c,0);
+    probeImg(key,c);
   });
 }
 var psheet=document.getElementById("psheet"),pwin=document.getElementById("pwin"),pmodal=document.getElementById("prog");
@@ -220,10 +232,10 @@ function popen(){
   document.getElementById("ptitle").textContent=PP.t;
   pmodal.hidden=false;document.body.style.overflow="hidden";psheet.scrollTop=0;
   document.getElementById("prun").style.height=(pwin.clientHeight+320)+"px";
-  fillProg();pupd();
+  pupd();
 }
 function pclose(){pmodal.hidden=true;document.body.style.overflow=""}
-if(PP){document.getElementById("progBtn").hidden=false;document.getElementById("progBtn").addEventListener("click",popen);
+if(PP){fillProg();document.getElementById("progBtn").hidden=false;document.getElementById("progBtn").addEventListener("click",popen);
   psheet.addEventListener("scroll",pupd,{passive:true});
   document.getElementById("pclose").addEventListener("click",pclose);
   pmodal.addEventListener("click",function(e){if(e.target===pmodal)pclose()});
