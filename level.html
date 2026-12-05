@@ -233,7 +233,7 @@ var lbox=document.getElementById("lbox"),limg=document.getElementById("limg"),lz
 function lset(){limg.style.width=(lz*100)+"%"}
 function openLB(src){limg.src=src;lz=1;lset();lbox.hidden=false;document.getElementById("lscroll").scrollTop=0}
 function closeLB(){lbox.hidden=true}
-document.addEventListener("click",function(e){var z=e.target.closest("[data-act=zoom]");if(z&&SHOWN[z.getAttribute("data-k")])openLB(SHOWN[z.getAttribute("data-k")])});
+document.addEventListener("click",function(e){var z=e.target.closest("[data-act=zoom]");if(!z)return;var k=z.getAttribute("data-k");if(SHOWN[k])location.href="viewer.html?f="+SHOWN[k]+"&l="+encodeURIComponent(lv)+"&p="+k});
 document.getElementById("lclose").addEventListener("click",closeLB);
 document.getElementById("lin").addEventListener("click",function(){lz=Math.min(4,lz+0.5);lset()});
 document.getElementById("lout").addEventListener("click",function(){lz=Math.max(1,lz-0.5);lset()});
