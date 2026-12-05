@@ -226,6 +226,11 @@ header a{color:inherit}
 .theme-btn .lbl-day{display:none}
 :root[data-theme=dark] .theme-btn .lbl-night{display:none}
 :root[data-theme=dark] .theme-btn .lbl-day{display:inline}
+.hero{position:relative}
+.hero h1 span{font-size:.8em;padding:2px 14px}
+.hero-art{position:absolute;right:0;top:4px;width:34%;max-width:150px;height:auto;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(46,74,42,.18))}
+.hero h1{width:64%;margin-right:auto;margin-left:0;font-size:clamp(1.35rem,6.2vw,2.2rem)}
+@media(min-width:520px){.hero h1{width:70%}}
 </style>
 </head>
 
@@ -251,7 +256,8 @@ header a{color:inherit}
 <div id="homeView" class="view">
 
   <section class="hero">
-    <h1>الأستاذة مروة خمالي –<br>مادة علوم الطبيعة والحياة <span>تُعاش ولا تُدرس فقط</span></h1>
+    <img class="hero-art" src="microscope.png" alt="" aria-hidden="true">
+    <h1>الأستاذة مروة خمالي&nbsp;–<br>مادة علوم الطبيعة والحياة <span>تُعاش ولا تُدرس فقط</span></h1>
     <p>معًا لتحقيق التميّز في علوم الطبيعة والحياة.</p>
   </section>
 
