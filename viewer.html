@@ -22,6 +22,7 @@
 .pg{background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.18);position:relative;flex:none;overflow:hidden;margin:0 auto}
 .pg canvas{display:block;width:100%;height:100%}
 .vcount{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(23,38,26,.88);color:#fff;padding:9px 22px;border-radius:999px;font-weight:700;font-size:.95rem;pointer-events:none;white-space:nowrap}
+.vcount[hidden]{display:none}
 .vmsg{padding:40px 16px;text-align:center;color:var(--muted)}
 .vmsg i{display:block;font-size:2rem;color:var(--sky-d);margin-bottom:8px}
 .vbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -66,7 +67,8 @@ var P=new URLSearchParams(location.search),F=P.get("f"),LV=P.get("l"),K=P.get("k
 var vs=document.getElementById("vs"),zoom=1,pages=[];
 var url=F?encodeURIComponent(F):"";
 var t=(DATA[LV]&&DATA[LV][K]&&DATA[LV][K][I])?DATA[LV][K][I].t:"";
-document.getElementById("vt").textContent=t?(WORD[K]+" "+t):(F||"الملف").replace(/\.pdf$/i,"");
+var PB=P.get("p"),ISIMG=/\.(jpe?g|png|webp)$/i.test(F||""),LVN={"3as":"السنة الثالثة ثانوي","2as":"السنة الثانية ثانوي"},BRN={sci:"شعبة علوم تجريبية",math:"شعبة الرياضيات"};
+document.getElementById("vt").textContent=ISIMG?("برنامج "+(LVN[LV]||"")+(BRN[PB]?" – "+BRN[PB]:"")):(t?(WORD[K]+" "+t):(F||"الملف").replace(/\.pdf$/i,""));
 document.title=document.getElementById("vt").textContent+" | الأستاذة مروة";
 var dl=document.getElementById("dl");dl.href=url;dl.setAttribute("download",F||"file.pdf");
 document.getElementById("chg").href=LV?("level.html?l="+encodeURIComponent(LV)):"index.html#levels";
@@ -74,6 +76,13 @@ function msg(m){vs.innerHTML="<div class=vmsg><i class=\"fa-solid fa-circle-excl
 function setW(){var w=Math.round(zoom*100);pages.forEach(function(p){p.el.style.width=w+"%"});vs.style.alignItems=zoom>1?"flex-start":"stretch"}
 function load(){
   if(!F){msg("لم يتم تحديد ملف");return}
+  if(ISIMG){
+    var d=document.createElement("div");d.className="pg";d.style.width="100%";d.style.aspectRatio="auto";
+    var im=new Image();im.alt="";im.style.cssText="display:block;width:100%;height:auto";
+    im.onload=function(){vs.innerHTML="";vs.appendChild(d);d.appendChild(im);pages.push({el:d})};
+    im.onerror=function(){msg("تعذر عرض الصورة. اضغط تحميل الملف.")};
+    im.src=url;return;
+  }
   if(!window.pdfjsLib){msg("تعذر تحميل عارض الملفات، استعمل زر تحميل الملف");return}
   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   pdfjsLib.getDocument({url:url,disableFontFace:true,cMapUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/",cMapPacked:true,standardFontDataUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/"}).promise.then(function(doc){
