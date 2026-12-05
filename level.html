@@ -42,10 +42,14 @@
     <div class="phead"><h2 id="ptitle">البرنامج</h2><button type="button" id="pclose" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
     <p class="phint">اسحب للأعلى لتظهر شعبة الرياضيات</p>
     <div class="prun" id="prun"><div class="pwin" id="pwin">
-      <section class="pcard" data-b="sci"><div class="ph"><span class="ic"><i class="fa-solid fa-flask"></i></span><h3>شعبة علوم تجريبية</h3></div><div class="pimg" id="pimg-sci"></div></section>
-      <section class="pcard" data-b="math"><div class="ph"><span class="ic"><i class="fa-solid fa-square-root-variable"></i></span><h3>شعبة الرياضيات</h3></div><div class="pimg" id="pimg-math"></div></section>
+      <section class="pcard" data-b="sci"><div class="ph"><span class="ic"><i class="fa-solid fa-flask"></i></span><h3>شعبة علوم تجريبية</h3><span class="pact" id="pact-sci"></span></div><div class="pimg" id="pimg-sci"></div></section>
+      <section class="pcard" data-b="math"><div class="ph"><span class="ic"><i class="fa-solid fa-square-root-variable"></i></span><h3>شعبة الرياضيات</h3><span class="pact" id="pact-math"></span></div><div class="pimg" id="pimg-math"></div></section>
     </div></div>
   </div>
+</div>
+<div id="lbox" class="lbox" hidden>
+  <div class="lt"><button type="button" id="lclose" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button><span class="lz"><button type="button" id="lout" aria-label="تصغير"><i class="fa-solid fa-minus"></i></button><button type="button" id="lin" aria-label="تكبير"><i class="fa-solid fa-plus"></i></button></span></div>
+  <div class="lscroll" id="lscroll"><img id="limg" alt=""></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
@@ -196,13 +200,15 @@ function findImg(key){
   return null;
 }
 var SHOWN={sci:"",math:""};
-function spin(key){var b=document.getElementById("pimg-"+key);if(!SHOWN[key])b.innerHTML="<div class=empty><i class=\"fa-solid fa-spinner fa-spin\"></i>جارٍ تحميل البرنامج...</div>"}
+function pact(key,h){document.getElementById("pact-"+key).innerHTML=h||""}
+function spin(key){var b=document.getElementById("pimg-"+key);if(!SHOWN[key]){pact(key,"");b.innerHTML="<div class=empty><i class=\"fa-solid fa-spinner fa-spin\"></i>جارٍ تحميل البرنامج...</div>"}}
 function showImg(key,src){
   if(SHOWN[key]===src)return;SHOWN[key]=src;
   var box=document.getElementById("pimg-"+key);
-  box.innerHTML="<a href=\""+src+"\" target=_blank rel=noopener><img alt=\"\" decoding=async src=\""+src+"\"></a><small class=zh>اضغط على الصورة لتكبيرها</small>";
+  box.innerHTML="<img class=pi alt=\"\" decoding=async data-act=zoom data-k=\""+key+"\" src=\""+src+"\">";
+  pact(key,"<button type=button class=pb data-act=zoom data-k=\""+key+"\" aria-label=\"تكبير الصورة\"><i class=\"fa-solid fa-expand\"></i></button><a class=pb href=\""+src+"\" download=\""+decodeURIComponent(src)+"\" aria-label=\"تنزيل\"><i class=\"fa-solid fa-download\"></i></a>");
 }
-function noImg(key){if(SHOWN[key])return;document.getElementById("pimg-"+key).innerHTML="<div class=empty><i class=\"fa-regular fa-clock\"></i>قريبًا، سيُضاف البرنامج هنا</div>"}
+function noImg(key){if(SHOWN[key])return;pact(key,"");document.getElementById("pimg-"+key).innerHTML="<div class=empty><i class=\"fa-regular fa-clock\"></i>قريبًا، سيُضاف البرنامج هنا</div>"}
 function probeImg(key,list){
   var fails=0,done=false;
   list.forEach(function(nm){
@@ -222,6 +228,15 @@ function fillProg(){
     probeImg(key,c);
   });
 }
+
+var lbox=document.getElementById("lbox"),limg=document.getElementById("limg"),lz=1;
+function lset(){limg.style.width=(lz*100)+"%"}
+function openLB(src){limg.src=src;lz=1;lset();lbox.hidden=false;document.getElementById("lscroll").scrollTop=0}
+function closeLB(){lbox.hidden=true}
+document.addEventListener("click",function(e){var z=e.target.closest("[data-act=zoom]");if(z&&SHOWN[z.getAttribute("data-k")])openLB(SHOWN[z.getAttribute("data-k")])});
+document.getElementById("lclose").addEventListener("click",closeLB);
+document.getElementById("lin").addEventListener("click",function(){lz=Math.min(4,lz+0.5);lset()});
+document.getElementById("lout").addEventListener("click",function(){lz=Math.max(1,lz-0.5);lset()});
 var psheet=document.getElementById("psheet"),pwin=document.getElementById("pwin"),pmodal=document.getElementById("prog");
 function pupd(){
   var cards=pwin.querySelectorAll(".pcard"),H=pwin.clientHeight+12,p=cl(psheet.scrollTop/320);
@@ -239,7 +254,7 @@ if(PP){fillProg();document.getElementById("progBtn").hidden=false;document.getEl
   psheet.addEventListener("scroll",pupd,{passive:true});
   document.getElementById("pclose").addEventListener("click",pclose);
   pmodal.addEventListener("click",function(e){if(e.target===pmodal)pclose()});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")pclose()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(!lbox.hidden)closeLB();else pclose()}});
 }
 q.addEventListener("input",render);render();loadFiles();
 </script>
