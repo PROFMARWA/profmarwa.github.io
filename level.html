@@ -298,7 +298,7 @@ function toks(s){return nz(s).split(" ").filter(Boolean).map(function(w){return(
 function keep(a){return a.filter(function(w){return STOP.indexOf(w)<0&&NAMEW.indexOf(w)<0})}
 function typeOf(w){if(/^ملخص/.test(w)||/^درس/.test(w))return"lessons";if(/^تمر[ي]?ن|^تمارين/.test(w))return"exercises";if(/^مخطط/.test(w))return"texts";return null}
 function matchFiles(names){
-  var items=(DATA[lv]||{}),M={lessons:{},exercises:{},texts:{}},BW={sci:"علوم",math:"رياضي"};
+  var items=(DATA[lv]||{}),M={lessons:{},exercises:{},texts:{}},BW={sci:"علوم",st:"علوم",math:"رياضي",lit:"اداب"};
   names.forEach(function(nm){
     if(!/\.pdf$/i.test(nm))return;
     var t=toks(nm),k=t.length?typeOf(t[0]):null;if(!k)return;
@@ -347,8 +347,8 @@ function fallback(){
       fetch(encodeURIComponent(c[j]),{method:"HEAD",cache:"no-cache"}).then(function(r){if(r.ok){b.setAttribute("data-url",c[j]);b.removeAttribute("data-soon")}else next(j+1)}).catch(function(){next(j+1)})})(0);
   });
 }
-var BN={sci:{t:"شعبة علوم تجريبية",ic:"fa-flask"},math:{t:"شعبة الرياضيات",ic:"fa-square-root-variable"}},KN={lessons:["الدروس والملخصات","fa-book-open"],exercises:["التمارين","fa-pen-to-square"],texts:["المخططات","fa-sitemap"]};
-var TERMS=(lv==="1as"),BRANCH=(lv==="2as"),TN=["الفصل الأول","الفصل الثاني","الفصل الثالث"],TG=0;
+var BNL={"2as":{sci:{t:"شعبة علوم تجريبية",ic:"fa-flask"},math:{t:"شعبة الرياضيات",ic:"fa-square-root-variable"},lit:{t:"شعبة آداب وفلسفة",ic:"fa-feather-pointed"}},"1as":{st:{t:"جذع مشترك علوم وتكنولوجيا",ic:"fa-atom"},lit:{t:"جذع مشترك آداب وفلسفة",ic:"fa-feather-pointed"}}},BN=BNL[lv]||null,DEFB=BN?Object.keys(BN)[0]:"",KN={lessons:["الدروس والملخصات","fa-book-open"],exercises:["التمارين","fa-pen-to-square"],texts:["المخططات","fa-sitemap"]};
+var TERMS=false,BRANCH=!!BN,TN=["الفصل الأول","الفصل الثاني","الفصل الثالث"],TG=0;
 function itemHTML(x,k,idx,num,sub){
   var inner="<span class=n>"+num+"</span><b>"+esc(x.t)+(sub?"<small class=sub>"+sub+"</small>":"")+"</b>";
   return x.u?"<a class=item href=\""+encodeURI(x.u)+"\" target=_blank rel=noopener>"+inner+"</a>":"<button type=button class=item data-soon=1 data-k=\""+k+"\" data-i=\""+idx+"\">"+inner+"</button>";
@@ -363,11 +363,11 @@ function render(){
     if(BRANCH){
       if(v){
         var hh="",nn=0;
-        all.forEach(function(x,idx){if(x.t.indexOf(v)>-1){nn++;hh+=itemHTML(x,k,idx,nn,(BN[x.branch||"sci"].t)+" · "+TN[(x.term||1)-1])}});
+        all.forEach(function(x,idx){if(x.t.indexOf(v)>-1){nn++;hh+=itemHTML(x,k,idx,nn,((BN[x.branch]||BN[DEFB]).t)+" · "+TN[(x.term||1)-1])}});
         list.innerHTML=hh?"<div class=rail>"+hh+"</div>":empty(v);return;
       }
       var bh="<div class=brs>";
-      ["sci","math"].forEach(function(b){bh+="<button type=button class=\"bcard\" data-open=\""+b+"\" data-k=\""+k+"\"><span class=ic><i class=\"fa-solid "+BN[b].ic+"\"></i></span><span class=bt><b>"+BN[b].t+"</b><small>اضغط لعرض الفصول الثلاثة</small></span><i class=\"fa-solid fa-chevron-left bgo\"></i></button>"});
+      Object.keys(BN).forEach(function(b){bh+="<button type=button class=\"bcard\" data-open=\""+b+"\" data-k=\""+k+"\"><span class=ic><i class=\"fa-solid "+BN[b].ic+"\"></i></span><span class=bt><b>"+BN[b].t+"</b><small>اضغط لعرض الفصول الثلاثة</small></span><i class=\"fa-solid fa-chevron-left bgo\"></i></button>"});
       list.innerHTML=bh+"</div>";return;
     }
     if(TERMS){
@@ -432,7 +432,7 @@ window.addEventListener("resize",layout);window.addEventListener("load",layout);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 document.addEventListener("click",function(e){var u=e.target.closest("[data-url]");if(u){var it=u.closest(".item");location.href="viewer.html?f="+encodeURIComponent(u.getAttribute("data-url"))+"&l="+encodeURIComponent(lv)+"&k="+it.getAttribute("data-k")+"&i="+it.getAttribute("data-i");return}var b=e.target.closest("[data-soon]");if(b)toast("سيُضاف هذا الملف قريبًا")});
 document.getElementById("lvTitle").textContent=NAMES[lv]||"المستوى";
-if(BRANCH)document.getElementById("lvSub").textContent="اختر شعبتك لعرض الفصول الثلاثة";
+if(BRANCH)document.getElementById("lvSub").textContent=(lv==="1as"?"اختر الجذع المشترك لعرض الفصول الثلاثة":"اختر شعبتك لعرض الفصول الثلاثة");
 if(TERMS)document.getElementById("lvSub").textContent="اسحب للأعلى لتظهر الفصل الثاني ثم الثالث";
 
 /* ===== البرنامج ===== */
