@@ -212,6 +212,26 @@ header a{color:inherit}
 .pimg a{position:absolute;inset:6px;display:block}
 .pimg img{display:block;width:100%;height:100%;object-fit:contain}
 
+/* شعب السنة الثانية */
+.brs{display:flex;flex-direction:column;gap:12px}
+.bcard{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:24px;border:2px solid var(--sky-d);background:var(--card);color:var(--ink);font:inherit;text-align:right;cursor:pointer;box-shadow:0 6px 14px rgba(91,122,78,.14);transition:transform .15s}
+.bcard:active{transform:scale(.97)}
+.bcard:nth-child(2){background:var(--sky)}
+.bcard .ic{flex:none;width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:var(--teal);color:#fff;font-size:1.3rem}
+.bcard .bt{flex:1;display:flex;flex-direction:column;gap:2px}
+.bcard .bt b{font-size:1.05rem}
+.bcard .bt small{color:var(--muted);font-size:.8rem}
+.bcard .bgo{color:var(--muted)}
+.bbox{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:26px;border:2px solid var(--sky-d);background:var(--card);box-shadow:0 -6px 18px rgba(46,74,42,.14)}
+.bbox .terms{flex:1;height:auto;min-height:0}
+.item .sub{display:block;font-weight:500;font-size:.78rem;opacity:.85}
+#toast{z-index:150}
+
+.tcard .item{width:100%;display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 14px;border-radius:22px;background:#2e4a2a;border:2px solid #2e4a2a;box-shadow:0 4px 10px rgba(46,74,42,.22);color:#fff;font:inherit;font-size:.95rem;font-weight:700;text-align:right;line-height:1.6;cursor:pointer;transition:transform .15s}
+.tcard .item:active{transform:scale(.97)}
+.tcard .item .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fffdf6;color:#2e4a2a;font-size:.9rem;font-weight:700}
+:root[data-theme=dark] .tcard .item{background:#fffdf6;border-color:#d9e6c8;color:#26441f;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+:root[data-theme=dark] .tcard .item .n{background:#2e4a2a;color:#fff}
 </style>
 </head><body>
 <header>
@@ -252,6 +272,18 @@ header a{color:inherit}
   <div class="lt"><button type="button" id="lclose" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button><span class="lz"><button type="button" id="lout" aria-label="تصغير"><i class="fa-solid fa-minus"></i></button><button type="button" id="lin" aria-label="تكبير"><i class="fa-solid fa-plus"></i></button></span></div>
   <div class="lscroll" id="lscroll"><img id="limg" alt=""></div>
 </div>
+<div id="bview" class="pmodal" hidden role="dialog" aria-modal="true" aria-labelledby="btitle">
+  <div class="psheet" id="bsheet">
+    <div class="phead"><h2 id="btitle">القسم</h2><button type="button" id="bclose" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
+    <p class="phint">اسحب للأعلى لتظهر الفصل الثاني ثم الثالث</p>
+    <div class="prun" id="brun"><div class="pwin" id="bwin">
+      <section class="bbox">
+        <div class="ph"><span class="ic"><i class="fa-solid fa-book-open" id="bic"></i></span><h3 id="bh3">القسم</h3></div>
+        <div class="terms" id="bterms"></div>
+      </section>
+    </div></div>
+  </div>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
 <script>
@@ -266,12 +298,13 @@ function toks(s){return nz(s).split(" ").filter(Boolean).map(function(w){return(
 function keep(a){return a.filter(function(w){return STOP.indexOf(w)<0&&NAMEW.indexOf(w)<0})}
 function typeOf(w){if(/^ملخص/.test(w)||/^درس/.test(w))return"lessons";if(/^تمر[ي]?ن|^تمارين/.test(w))return"exercises";if(/^مخطط/.test(w))return"texts";return null}
 function matchFiles(names){
-  var items=(DATA[lv]||{}),M={lessons:{},exercises:{},texts:{}};
+  var items=(DATA[lv]||{}),M={lessons:{},exercises:{},texts:{}},BW={sci:"علوم",math:"رياضي"};
   names.forEach(function(nm){
     if(!/\.pdf$/i.test(nm))return;
     var t=toks(nm),k=t.length?typeOf(t[0]):null;if(!k)return;
-    var C=keep(t.slice(1)),best=-1,bi=-1,tie=false,bl=0;
-    (items.lessons||[]).forEach(function(x,i){
+    var C=keep(t.slice(1)),fn=nz(nm),best=-1,bi=-1,tie=false,bl=0;
+    (items[k]||[]).forEach(function(x,i){
+      if(x.branch&&fn.indexOf(BW[x.branch])<0)return;
       var T=keep(toks(x.t)),sc=0;
       if(T.length&&T.every(function(w){return C.indexOf(w)>-1}))sc=2;
       else if(C.length>=2&&C.every(function(w){return T.indexOf(w)>-1}))sc=1;
@@ -314,9 +347,10 @@ function fallback(){
       fetch(encodeURIComponent(c[j]),{method:"HEAD",cache:"no-cache"}).then(function(r){if(r.ok){b.setAttribute("data-url",c[j]);b.removeAttribute("data-soon")}else next(j+1)}).catch(function(){next(j+1)})})(0);
   });
 }
-var TERMS=(lv==="2as"||lv==="1as"),TN=["الفصل الأول","الفصل الثاني","الفصل الثالث"],TG=0;
-function itemHTML(x,k,idx,num){
-  var inner="<span class=n>"+num+"</span><b>"+esc(x.t)+"</b>";
+var BN={sci:{t:"شعبة علوم تجريبية",ic:"fa-flask"},math:{t:"شعبة الرياضيات",ic:"fa-square-root-variable"}},KN={lessons:["الدروس والملخصات","fa-book-open"],exercises:["التمارين","fa-pen-to-square"],texts:["المخططات","fa-sitemap"]};
+var TERMS=(lv==="1as"),BRANCH=(lv==="2as"),TN=["الفصل الأول","الفصل الثاني","الفصل الثالث"],TG=0;
+function itemHTML(x,k,idx,num,sub){
+  var inner="<span class=n>"+num+"</span><b>"+esc(x.t)+(sub?"<small class=sub>"+sub+"</small>":"")+"</b>";
   return x.u?"<a class=item href=\""+encodeURI(x.u)+"\" target=_blank rel=noopener>"+inner+"</a>":"<button type=button class=item data-soon=1 data-k=\""+k+"\" data-i=\""+idx+"\">"+inner+"</button>";
 }
 function empty(v){return "<div class=empty><i class=\"fa-regular fa-clock\"></i>"+(v?"لا توجد نتائج":"قريبًا، سيُضاف المحتوى هنا")+"</div>"}
@@ -326,6 +360,16 @@ function render(){
     var list=document.getElementById("list-"+k);list.innerHTML="";list.style.height="";
     if(!NAMES[lv]){list.innerHTML="<div class=empty><i class=\"fa-solid fa-circle-question\"></i>مستوى غير معروف، ارجع إلى الرئيسية</div>";return}
     var all=((DATA[lv]||{})[k]||[]);
+    if(BRANCH){
+      if(v){
+        var hh="",nn=0;
+        all.forEach(function(x,idx){if(x.t.indexOf(v)>-1){nn++;hh+=itemHTML(x,k,idx,nn,(BN[x.branch||"sci"].t)+" · "+TN[(x.term||1)-1])}});
+        list.innerHTML=hh?"<div class=rail>"+hh+"</div>":empty(v);return;
+      }
+      var bh="<div class=brs>";
+      ["sci","math"].forEach(function(b){bh+="<button type=button class=\"bcard\" data-open=\""+b+"\" data-k=\""+k+"\"><span class=ic><i class=\"fa-solid "+BN[b].ic+"\"></i></span><span class=bt><b>"+BN[b].t+"</b><small>اضغط لعرض الفصول الثلاثة</small></span><i class=\"fa-solid fa-chevron-left bgo\"></i></button>"});
+      list.innerHTML=bh+"</div>";return;
+    }
     if(TERMS){
       var h="<div class=terms>";
       for(var t=1;t<=3;t++){
@@ -388,6 +432,7 @@ window.addEventListener("resize",layout);window.addEventListener("load",layout);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 document.addEventListener("click",function(e){var u=e.target.closest("[data-url]");if(u){var it=u.closest(".item");location.href="viewer.html?f="+encodeURIComponent(u.getAttribute("data-url"))+"&l="+encodeURIComponent(lv)+"&k="+it.getAttribute("data-k")+"&i="+it.getAttribute("data-i");return}var b=e.target.closest("[data-soon]");if(b)toast("سيُضاف هذا الملف قريبًا")});
 document.getElementById("lvTitle").textContent=NAMES[lv]||"المستوى";
+if(BRANCH)document.getElementById("lvSub").textContent="اختر شعبتك لعرض الفصول الثلاثة";
 if(TERMS)document.getElementById("lvSub").textContent="اسحب للأعلى لتظهر الفصل الثاني ثم الثالث";
 
 /* ===== البرنامج ===== */
@@ -457,6 +502,37 @@ if(PP){fillProg();document.getElementById("progBtn").hidden=false;document.getEl
   pmodal.addEventListener("click",function(e){if(e.target===pmodal)pclose()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(!lbox.hidden)closeLB();else pclose()}});
 }
+
+/* ===== واجهة الشعبة (السنة الثانية) ===== */
+var bview=document.getElementById("bview"),bsheet=document.getElementById("bsheet"),bwin=document.getElementById("bwin");
+function openBranch(k,b){
+  var all=((DATA[lv]||{})[k]||[]),h="";
+  for(var t=1;t<=3;t++){
+    var body="",n=0;
+    all.forEach(function(x,idx){if((!x.branch||x.branch===b)&&(x.term||1)===t){n++;body+=itemHTML(x,k,idx,n)}});
+    h+="<div class=tcard data-t=\""+t+"\"><div class=th><span class=tn>"+t+"</span>"+TN[t-1]+"</div><div class=tl>"+(n?"<div class=tl-in>"+body+"</div>":empty(false))+"</div></div>";
+  }
+  document.getElementById("bterms").innerHTML=h;
+  document.getElementById("btitle").textContent=KN[k][0]+" – "+BN[b].t;
+  document.getElementById("bh3").textContent=BN[b].t;
+  document.getElementById("bic").className="fa-solid "+KN[k][1];
+  bview.hidden=false;document.body.style.overflow="hidden";bsheet.scrollTop=0;
+  document.getElementById("brun").style.height=(bwin.clientHeight+2*STEP+60)+"px";
+  bupd();if(FILES)applyFiles();
+}
+function bclose(){bview.hidden=true;document.body.style.overflow=""}
+function bupd(){
+  var cs=document.querySelectorAll("#bterms .tcard");if(cs.length<3)return;
+  var max=Math.max(1,bsheet.scrollHeight-bsheet.clientHeight-8),p=cl(bsheet.scrollTop/max),H=document.getElementById("bterms").clientHeight+12,t2=cl(p*2),t3=cl(p*2-1);
+  cs[0].style.transform="translateY("+(-12*t2)+"px) scale("+(1-0.04*t2)+")";
+  cs[1].style.transform="translateY("+((1-t2)*H-12*t3)+"px) scale("+(1-0.04*t3)+")";
+  cs[2].style.transform="translateY("+((1-t3)*H)+"px)";
+}
+bsheet.addEventListener("scroll",bupd,{passive:true});
+document.getElementById("bclose").addEventListener("click",bclose);
+bview.addEventListener("click",function(e){if(e.target===bview)bclose()});
+document.addEventListener("click",function(e){var o=e.target.closest("[data-open]");if(o)openBranch(o.getAttribute("data-k"),o.getAttribute("data-open"))});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!bview.hidden)bclose()});
 q.addEventListener("input",render);render();loadFiles();
 </script>
 </body></html>
