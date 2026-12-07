@@ -235,6 +235,13 @@ header a{color:inherit}
 .hero p{margin-top:auto}
 .hero-art{width:38%;max-width:170px;border-radius:24px;border:3px solid var(--sky-d);box-shadow:0 8px 20px rgba(46,74,42,.2);filter:none;object-fit:cover}
 .hero h1{width:60%}
+.soon{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,27,18,.6)}
+.soon[hidden]{display:none}
+.soon-card{position:relative;width:min(420px,100%);background:var(--card);border:2px solid var(--sky-d);border-radius:28px;padding:34px 22px 28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.soon-card h2{font-size:1.3rem;color:var(--ink);margin:14px 0 6px}
+.soon-card p{color:var(--muted);font-size:1rem}
+.soon-ic{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:24px;background:var(--teal);color:#fff;font-size:2rem;box-shadow:0 8px 20px rgba(91,122,78,.3)}
+.soon-x{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--sky);color:var(--ink);font-size:1rem;cursor:pointer}
 </style>
 </head>
 
@@ -274,7 +281,7 @@ header a{color:inherit}
     <a class="btn solid" href="#levels"><i class="fa-solid fa-graduation-cap"></i>أبدأ تعلمك</a>
     <a class="btn solid" href="about-teacher.html"><i class="fa-solid fa-user-graduate"></i>تعرّف على الأستاذة</a>
     <button type="button" class="btn line" id="openAbout" aria-haspopup="dialog"><i class="fa-solid fa-globe"></i>تعرّف على الموقع</button>
-    <button type="button" class="btn line" id="examBtn" aria-label="البكالوريا والبيام"><i class="fa-solid fa-file-lines"></i><span id="examTxt">البكالوريا</span></button>
+    <button type="button" class="btn line" id="examBtn" aria-label="البكالوريا والبيام"><i class="fa-solid fa-file-lines"></i><span id="examTxt">بكالوريات تجريبية</span></button>
   </div>
 
   <section class="big">
@@ -424,14 +431,16 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setAbo
   });
 })();
 
-/* ===== زر البكالوريا / البيام المتبدّل ===== */
+/* ===== زر بكالوريات تجريبية / بيام تجريبي ===== */
 (function(){
-  var t=document.getElementById('examTxt'),L=['البكالوريا','البيام'],i=0;
+  var t=document.getElementById('examTxt'),L=['بكالوريات تجريبية','بيام تجريبي'],i=0;
+  function $(id){return document.getElementById(id);}
   setInterval(function(){t.classList.add('out');setTimeout(function(){i=(i+1)%2;t.textContent=L[i];t.classList.remove('out');},250);},2500);
-  document.getElementById('examBtn').addEventListener('click',function(){
-    location.hash='#levels';
-    setTimeout(function(){var c=document.querySelector('.counts');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});},120);
-  });
+  function openSoon(){$('soonTitle').textContent=L[i];$('soon').hidden=false;document.body.style.overflow='hidden';}
+  function closeSoon(){$('soon').hidden=true;document.body.style.overflow='';}
+  $('examBtn').addEventListener('click',openSoon);
+  document.addEventListener('click',function(e){if(e.target.closest('#soonClose')||e.target===$('soon'))closeSoon();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('soon').hidden)closeSoon();});
 })();
 
 /* ===== العدّادات ===== */
@@ -453,6 +462,14 @@ tick(); setInterval(tick, 1000);
   b.addEventListener('click', function(){ b.classList.toggle('flip'); });
 });
 </script>
+<div id="soon" class="soon" hidden role="dialog" aria-modal="true" aria-labelledby="soonTitle">
+  <div class="soon-card">
+    <button type="button" id="soonClose" class="soon-x" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+    <span class="soon-ic"><i class="fa-regular fa-clock"></i></span>
+    <h2 id="soonTitle">بكالوريات تجريبية</h2>
+    <p>سيُضاف المحتوى هنا قريبًا</p>
+  </div>
+</div>
 <button type="button" class="share-fab" id="shareFab" aria-label="مشاركة الموقع"><i class="fa-solid fa-arrow-up-from-bracket"></i></button>
 <style>
 .share-fab{position:fixed;left:16px;bottom:20px;z-index:60;width:54px;height:54px;border-radius:50%;border:0;display:grid;place-items:center;background:#5b7a4e;color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 8px 20px rgba(46,74,42,.35);transition:transform .15s}
